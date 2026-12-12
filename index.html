@@ -739,19 +739,19 @@ function render(){const q=queue[i];done=false;scrollTo(0,0);$("count").textConte
 $("tag").textContent=q[0]+(seen.has(q[1])?" · hỏi lại nè":"");$("q").textContent=q[1];$("verdict").textContent="";$("next").hidden=true;
 const o=$("opts");o.textContent="";shuffle(q.slice(2).map((s,k)=>{const[a,n]=s.split("|");return{a,n,ok:k===0}})).forEach((x,k)=>{const b=document.createElement("button");b.className="opt";b.x=x;b.textContent=(k+1)+". "+x.a;b.onclick=()=>pick(b);o.appendChild(b)})}
 function pick(btn){if(done)return;flush();done=true;const q=queue[i],ok=btn.x.ok;
-[...$("opts").children].forEach(b=>{b.disabled=true;if(b.x.ok)b.classList.add("ok");else if(b===btn)b.classList.add("no");const s=document.createElement("small");s.textContent=b.x.n;b.appendChild(s)});
+[...$("opts").children].forEach(b=>{b.disabled=true;if(b.x.ok)b.classList.add("ok");else if(b===btn)b.classList.add("no");if(q[0]!=="Điền câu Kinh Thánh"){const s=document.createElement("small");s.textContent=b.x.n;b.appendChild(s)}});
 if(!seen.has(q[1])){seen.add(q[1]);if(ok){first++;wrong.delete(q[1])}else{wrong.add(q[1]);missed.push(q)}save()}
 if(!ok)queue.splice(Math.min(queue.length,i+4+(Math.random()*3|0)),0,q);
 fx(btn,ok);
 $("verdict").textContent=ok?(combo>=5?"Quá đỉnh! Streak "+combo:"Đúng rồi! 🎁"):"Chưa đúng. Đọc đáp án xanh một lần, lát nữa hỏi lại.";
-$("count").textContent=`Câu ${i+1}/${queue.length}`;{const c=[...$("opts").children].find(b=>b.x.ok),m=document.createElement("small");m.className="long";m.textContent=MORE.get(q[1]);c.appendChild(m)}
+$("count").textContent=`Câu ${i+1}/${queue.length}`;if(q[0]!=="Điền câu Kinh Thánh"){const c=[...$("opts").children].find(b=>b.x.ok),m=document.createElement("small");m.className="long";m.textContent=MORE.get(q[1]);c.appendChild(m)}
 $("next").textContent=i+1<queue.length?"Câu tiếp theo":"Xem kết quả";$("next").hidden=false}
 function finish(){show("end");const p=Math.round(first/total*100);$("score").textContent=`${first}/${total}`;
 $("msg").textContent=`Đúng ngay lần đầu ${p}%. `+(p>=90?"Thuộc làu rồi đó!":p>=70?"Khá lắm, cày thêm mấy câu sai là ngon.":"Làm thêm vài lượt là vào đầu thôi.");
 const n=p>=90?3:p>=70?2:p>=40?1:0;$("stars").textContent="★".repeat(n)+"☆".repeat(3-n);$("rank").textContent=["Tân binh máng cỏ","Người chăn chiên","Nhà thông thái","Bậc thầy Giáng Sinh"][n];
 if(pts>best){best=pts;store("gs-quiz-best",best)}$("msg").textContent+=` Điểm: ${pts} · Kỷ lục: ${best}.`;tone([523,659,784,1047]);$("msg").textContent+=" Streak dài nhất: "+streak+".";report(true);t0=0;flush(true,true);
 $("again").hidden=!missed.length;const r=$("review");r.textContent="";if(missed.length){const h=document.createElement("h2");h.textContent="Mấy câu vấp";r.appendChild(h)}
-missed.forEach(q=>{const d=document.createElement("div");d.className="rv";const[a,n]=q[2].split("|");[q[1],"→ "+a,n].forEach((t,k)=>{const e=document.createElement(k===1?"b":"div");e.textContent=k===2?t+" "+MORE.get(q[1]):t;if(k===2)e.className="mute";d.appendChild(e)});r.appendChild(d)})}
+missed.forEach(q=>{const d=document.createElement("div");d.className="rv";const[a,n]=q[2].split("|");(q[0]==="Điền câu Kinh Thánh"?[q[1],"→ "+a]:[q[1],"→ "+a,n]).forEach((t,k)=>{const e=document.createElement(k===1?"b":"div");e.textContent=k===2?t+" "+MORE.get(q[1]):t;if(k===2)e.className="mute";d.appendChild(e)});r.appendChild(d)})}
 $("treeBtn").onclick=()=>show("tree");$("treeBack").onclick=home;
 $("snd").onclick=()=>{mute=!mute;store("gs-quiz-mute",mute?"1":"0");hud()};
 $("next").onclick=()=>{i++;i<queue.length?render():finish()};
