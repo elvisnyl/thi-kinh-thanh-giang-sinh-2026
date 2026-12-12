@@ -18,7 +18,7 @@ function doPost(e) {
     const user = auth(d.name, d.pin, d.action === 'login');
     if (d.action === 'login') return out({ ok: true, name: user });
     if (d.action === 'submit') { submit(user, d); return out({ ok: true }); }
-    if (d.action === 'time') { addTime(user, d.add); return out({ ok: true }); }
+    if (d.action === 'time') { addTime(user, d.add, d.pts, d.off); return out({ ok: true }); }
     throw new Error('Yêu cầu không hợp lệ');
   } catch (err) {
     return out({ ok: false, error: err.message });
@@ -88,17 +88,17 @@ function submit(name, d) {
 }
 
 function times() {
-  return sheet('thoi_gian', ['ten', 'giay']);
+  return sheet('thoi_gian', ['ten', 'giay', 'diem_cao', 'online_luc']);
 }
 
-function addTime(name, add) {
-  add = Math.floor(Number(add));
-  if (!(add > 0)) return;
-  add = Math.min(add, 3600);
+function addTime(name, add, pts, off) {
+  add = Math.min(Math.max(Math.floor(Number(add)) || 0, 0), 3600);
+  pts = Math.min(Math.max(Math.floor(Number(pts)) || 0, 0), 100000);
   const s = times(), v = s.getDataRange().getValues();
   const i = v.findIndex((r, k) => k > 0 && r[0] === name);
-  if (i < 0) s.appendRow([name, add]);
-  else s.getRange(i + 1, 2).setValue(Number(v[i][1]) + add);
+  const seen = off ? 0 : Date.now();
+  if (i < 0) { s.appendRow([name, add, pts, seen]); return; }
+  s.getRange(i + 1, 2, 1, 3).setValues([[Number(v[i][1]) + add, Math.max(Number(v[i][2]) || 0, pts), seen]]);
 }
 
 function better(a, b) {
@@ -106,11 +106,11 @@ function better(a, b) {
 }
 
 function top(mode) {
-  const t = {};
-  times().getDataRange().getValues().slice(1).forEach(r => { t[r[0]] = Number(r[1]) || 0; });
+  const t = {}, p = {}, on = {}, now = Date.now();
+  times().getDataRange().getValues().slice(1).forEach(r => { t[r[0]] = Number(r[1]) || 0; p[r[0]] = Number(r[2]) || 0; on[r[0]] = now - (Number(r[3]) || 0) < 75000; });
   return scores().getDataRange().getValues().slice(1)
     .filter(r => r[1] === mode)
     .sort((a, b) => b[2] - a[2] || b[3] - a[3] || a[5] - b[5])
     .slice(0, 50)
-    .map(r => ({ name: String(r[0]), score: r[2], first: r[3], total: r[4], secs: r[5], av: r[7], time: t[r[0]] || 0 }));
+    .map(r => ({ name: String(r[0]), score: r[2], first: r[3], total: r[4], secs: r[5], av: r[7], time: t[r[0]] || 0, pts: p[r[0]] || 0, online: !!on[r[0]] }));
 }
