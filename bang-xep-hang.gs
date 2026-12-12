@@ -133,7 +133,21 @@ function exists(name) {
   return sheet('nguoi_choi', ['ten', 'ma_pin']).getDataRange().getValues().slice(1).some(r => r[0] === name);
 }
 
-function chauSheet() { return sheet('chau', ['ten', 'so']); }
+function chauSheet() { return sheet('chau', ['ten', 'so', 'da_tang']); }
+
+// Mỗi 5 phút học được 5 châu để tặng
+function giftLeft(user) {
+  const t = times().getDataRange().getValues().slice(1).find(r => r[0] === user);
+  const c = chauSheet().getDataRange().getValues().slice(1).find(r => r[0] === user);
+  return Math.floor((t ? Number(t[1]) || 0 : 0) / 300) * 5 - (c ? Number(c[2]) || 0 : 0);
+}
+
+function addGiven(user) {
+  const s = chauSheet(), v = s.getDataRange().getValues();
+  const i = v.findIndex((r, k) => k > 0 && r[0] === user);
+  if (i < 0) s.appendRow([user, 0, 1]);
+  else s.getRange(i + 1, 3).setValue((Number(v[i][2]) || 0) + 1);
+}
 
 function chauMap() {
   const m = {};
@@ -144,7 +158,7 @@ function chauMap() {
 function addChau(name, n) {
   const s = chauSheet(), v = s.getDataRange().getValues();
   const i = v.findIndex((r, k) => k > 0 && r[0] === name);
-  if (i < 0) s.appendRow([name, n]);
+  if (i < 0) s.appendRow([name, n, 0]);
   else s.getRange(i + 1, 2).setValue((Number(v[i][1]) || 0) + n);
 }
 
@@ -186,12 +200,13 @@ function welcome(name, ref) {
 function gift(user, to) {
   to = String(to || '');
   if (to === user || !exists(to)) throw new Error('Không tặng được cho người này');
-  const left = daily('tang:' + user, 5);
-  if (left < 0) throw new Error('Hôm nay bạn đã tặng đủ 5 quả châu rồi');
+  const left = giftLeft(user);
+  if (left <= 0) throw new Error('Bạn hết châu để tặng rồi. Cứ học 5 phút là có thêm 5 châu nha!');
+  addGiven(user);
   addChau(to, 1);
   notify(to, 'qua', user + ' vừa tặng bạn 1 quả châu! 🎁');
   news('🎁 ' + user + ' tặng châu cho ' + to);
-  return { left: left };
+  return { left: left - 1 };
 }
 
 function duels() {
@@ -262,7 +277,7 @@ function inbox(user) {
   const pending = duels().getDataRange().getValues().slice(1)
     .filter(r => r[2] === user && r[10] === 'cho' && r[8] === '' && now - Number(r[5]) < 3 * 86400000)
     .map(r => ({ id: r[0], from: r[1], seed: r[3], n: r[4] }));
-  return { notes: list, pending: pending, chau: chauMap()[user] || 0 };
+  return { notes: list, pending: pending, chau: chauMap()[user] || 0, giftLeft: Math.max(0, giftLeft(user)) };
 }
 
 function xoaTest() {
