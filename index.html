@@ -163,7 +163,7 @@ body.has-ticker{padding-top:calc(max(18px,env(safe-area-inset-top)) + 34px)}
 @keyframes popin{from{transform:scale(.7);opacity:0}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:#1b0f4d;color:#fff;font-weight:800;padding:10px 16px;border-radius:14px;max-width:90vw;box-shadow:0 4px 0 #0004;animation:fade .2s}
 .acts{display:flex;gap:6px;margin-top:6px}.act{width:auto!important;margin:0!important;padding:4px 10px!important;font-size:13px;line-height:1.3;white-space:nowrap;border-width:2px 2px 3px;border-radius:12px;color:var(--ink)}
-.mychau{text-align:center;font-weight:800;color:#e8414b;margin:2px 0}
+.mychau{text-align:center;font-weight:800;color:#e8414b;margin:2px 0}.hint5{color:var(--mute);font-weight:700}
 #social h2{margin:16px 0 6px}.pend{display:flex;gap:8px;align-items:center;background:#f3eeff;border-radius:16px;padding:8px 10px;margin-top:8px}.pend span{flex:1;font-weight:800}.pend button{width:auto;margin:0;padding:8px 12px}
 .duelbtn{color:#7b4dff!important}.inv{color:#e8414b!important}
 @media (prefers-reduced-motion:reduce){#ticker span{animation-duration:80s!important}}
@@ -800,13 +800,13 @@ const solo=el("button","wide duelbtn","⏱ Thi đấu 10 câu (tính đúng + th
 let pending=[];
 function drawSocial(){box.textContent="";if(!me){mine.textContent="";return}
   box.append(solo);if(social())box.append(inv);
-  mine.textContent=social()?"🎁 Bạn đang có "+(me.chau|0)+" quả châu được tặng":"";
+  mine.textContent=social()?"🎁 Được tặng "+(me.chau|0)+" châu · 🎄 Còn "+(me.giftLeft|0)+" châu để tặng":"";if(social()){const h=el("small","hint5","Cứ học 5 phút là có thêm 5 châu để tặng bạn bè");mine.appendChild(document.createElement("br"));mine.appendChild(h)}
   if(pending.length){const h=el("h2",null,"⚔️ Lời thách đang chờ");box.appendChild(h);pending.forEach(p=>{const r=el("div","pend");r.append(el("span",null,p.from+" thách bạn "+p.n+" câu"));const a=el("button","main","Nhận");a.onclick=()=>acceptDuel(p);const d=el("button","wide","Bỏ qua");d.onclick=async()=>{try{await call({action:"decline",name:me.name,pin:me.pin,id:p.id})}catch(e){}pending=pending.filter(x=>x!==p);drawSocial()};r.append(a,d);box.appendChild(r)})}}
 const _show2=show;show=function(id){_show2(id);if(id==="home"){drawSocial();poll()}setTimeout(pump,300)};
 // Hộp thư
 let polling=false;
 async function poll(){if(!social()||polling||document.hidden)return;polling=true;
-  try{const d=await call({action:"inbox",name:me.name,pin:me.pin});me.chau=d.chau;pending=d.pending||[];
+  try{const d=await call({action:"inbox",name:me.name,pin:me.pin});me.chau=d.chau;me.giftLeft=d.giftLeft;pending=d.pending||[];
     (d.notes||[]).forEach(n=>{
       if(n.type==="thach"){const p=pending.find(x=>x.id===n.tid);popup({kind:"duel",title:"⚔️ Có người thách bạn!",body:n.text+" Làm 10 câu, ai đúng nhiều hơn thắng, bằng nhau thì ai nhanh hơn.",buttons:p?[{t:"Nhận thách",f:()=>acceptDuel(p)},{t:"Để sau"}]:[{t:"OK"}]})}
       else if(n.type==="qua")popup({kind:"gift",title:"🎁 Quà Giáng Sinh!",body:n.text});
@@ -818,7 +818,7 @@ setInterval(poll,20000);
 // Nút thách / tặng trên bảng xếp hạng
 const _draw3=draw;draw=function(list){_draw3(list);if(!social())return;[...$("rows").children].forEach((li,k)=>{const r=list[k];if(!r||r.name===me.name)return;const n=li.querySelector(".n");if(!n)return;
   const acts=el("div","acts");const c=el("button","act","⚔️ Thách");c.onclick=()=>askDuel(r.name);const g=el("button","act","🎁 Tặng");g.onclick=()=>askGift(r.name);acts.append(c,g);n.appendChild(acts)})};
-function askGift(to){popup({kind:"gift",title:"🎁 Tặng châu",body:"Tặng 1 quả châu Giáng Sinh cho "+to+"? Mỗi ngày bạn tặng được 5 quả.",buttons:[{t:"Tặng luôn",f:async()=>{try{const d=await call({action:"gift",name:me.name,pin:me.pin,to});toast("Đã tặng "+to+" 1 quả châu! Hôm nay còn "+d.left+" lượt.");board(tab)}catch(e){toast(e.message)}}},{t:"Thôi"}]})}
+function askGift(to){popup({kind:"gift",title:"🎁 Tặng châu",body:"Tặng 1 quả châu Giáng Sinh cho "+to+"? Bạn còn "+(me.giftLeft|0)+" châu để tặng. Cứ học 5 phút là có thêm 5 châu.",buttons:[{t:"Tặng luôn",f:async()=>{try{const d=await call({action:"gift",name:me.name,pin:me.pin,to});me.giftLeft=d.left;toast("Đã tặng "+to+" 1 quả châu! Còn "+d.left+" châu để tặng.");drawSocial();board(tab)}catch(e){toast(e.message)}}},{t:"Thôi"}]})}
 function askDuel(to){popup({kind:"duel",title:"⚔️ Thách "+to,body:"Hai bạn cùng làm 10 câu giống nhau. Ai đúng nhiều hơn thắng, bằng nhau thì ai nhanh hơn. Bạn làm trước, "+to+" sẽ nhận được lời thách.",buttons:[{t:"Thách và làm ngay",f:async()=>{try{const d=await call({action:"challenge",name:me.name,pin:me.pin,to});startDuel({id:d.id,seed:d.seed,n:d.n,opp:to})}catch(e){toast(e.message)}}},{t:"Thôi"}]})}
 function acceptDuel(p){pending=pending.filter(x=>x.id!==p.id);startDuel({id:p.id,seed:p.seed,n:p.n,opp:p.from})}
 // Thi đấu: bộ câu giống nhau theo seed, không hỏi lại câu sai
