@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1f2e">
 <title>Thi thử Kinh Thánh Giáng Sinh</title>
 <meta name="claude:search" content="Bài trắc nghiệm tiếng Việt về câu chuyện Giáng Sinh trong Kinh Thánh, mỗi câu 4 đáp án có giải thích. Xáo trộn mỗi lần làm, câu sai được hỏi lại cho đến khi nhớ. Có sơ đồ gia phổ tổng quát. Quiz, đề thi thử, flashcard ôn thi.">
@@ -246,7 +246,43 @@ main{padding-bottom:96px!important}
 #chat .cm span{font-weight:700}#chat .cm small{display:block;font-size:10px;color:var(--mute);text-align:right}
 #chat .cf{display:flex;gap:8px;padding:8px 10px;border-top:2px solid #f3ece2}
 #chat .cf input{margin:0;flex:1}#chat .cf .main{width:auto;margin:0;padding:10px 16px}
-</style>
+</style><style>
+/* Thanh tab dưới đáy */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-around;gap:4px;background:#fff;border-top:2px solid #e5e5e5;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabbar[hidden]{display:none}
+.tabbar .tb{position:relative;flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px!important;margin:0;border:2px solid transparent!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;color:#8a8a8a;font-size:11px;font-weight:800}
+.tabbar .tb .ti{font-size:22px;line-height:1.2;filter:grayscale(.6);opacity:.8}
+.tabbar .tb.on{border-color:#84d8ff!important;background:#ddf4ff!important;color:#1899d6}
+.tabbar .tb.on .ti{filter:none;opacity:1}
+.tabbar .dot{position:absolute;top:4px;right:22%;width:10px;height:10px;border-radius:50%;background:#e8414b;border:2px solid #fff}
+.tabbar .dot[hidden]{display:none}
+body.has-ticker{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+#home[data-v] [data-tab]{display:none!important}
+#home[data-v="thi"] [data-tab="thi"],#home[data-v="bxh"] [data-tab="bxh"],#home[data-v="toi"] [data-tab="toi"]{display:revert!important}
+#home[data-v="thi"] .acts-main[data-tab="thi"],#home[data-v="thi"] .more[data-tab="thi"]{display:grid!important}
+#home[data-v="thi"] .head[data-tab="thi"]{display:flex!important}
+/* Chat thành một trang */
+#chat.page{top:calc(34px + env(safe-area-inset-top));bottom:calc(66px + env(safe-area-inset-bottom));height:auto;border-radius:0;box-shadow:none;max-width:560px;padding-bottom:0;background:#fff8f0}
+#chat.page .cx{display:none}
+#chat.page .cl{background:#fff8f0}
+/* Của tôi */
+.mebox{background:#fff;border:2px solid #f0e6d8;border-radius:18px;padding:12px 14px;margin:8px 0}
+.mebox h2{margin:0 0 6px}.mebox .mychau{text-align:left}.mebox #who,.mebox #best{text-align:left!important}
+/* Bảng xếp hạng: khung cam vàng như cũ */
+#board{background:linear-gradient(135deg,#ff9600,#ffb800)!important;border-radius:22px!important;padding:14px 12px 12px!important;box-shadow:0 5px 0 #d97a00!important;color:#fff!important;margin:8px 0!important}
+#board h2{color:#fff!important}#board #boardNote{color:#fff!important;opacity:.92}
+#rows li{background:#fff!important;border:0!important;box-shadow:0 3px 0 #d97a00!important}
+#rows li:first-child{background:linear-gradient(135deg,#fff7d1,#ffe07a)!important;box-shadow:0 3px 0 #d9a520,0 0 0 3px #fff!important}
+#rows li.me{box-shadow:0 3px 0 #d97a00,0 0 0 3px #1cb0f6!important}
+</style><style>
+.prof{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:4px 0 10px}
+.prof .pf svg{width:72px;height:72px;background:#fff6d8;border-radius:50%;display:block}
+.prof b{font-size:20px;display:block}.prof .swap{width:auto!important;margin:4px 0 0!important;padding:4px 12px!important;font-size:13px;border:0!important;background:#f1f1f1!important;color:#555!important}
+.stats{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats div{background:#fff8f0;border:2px solid #f0e6d8;border-radius:14px;padding:8px 10px}
+.stats b{font-size:22px;color:#d93a44}.stats small{display:block;color:var(--mute);font-weight:700;font-size:12px}
+.mebox .mychau{display:none}
+</style><style>html,body,button,input,textarea{touch-action:manipulation}input,textarea{font-size:16px!important}</style>
 </head>
 <body><div class="snow" id="snow" aria-hidden="true"></div><main>
 <div class="deco" aria-hidden="true"><i style="--c:#e0303e;--d:0.0s"></i><i style="--c:#f2b41c;--d:0.2s"></i><i style="--c:#1f9e5b;--d:0.4s"></i><i style="--c:#2f7fd6;--d:0.6s"></i><i style="--c:#e0303e;--d:0.8s"></i><i style="--c:#f2b41c;--d:1.0s"></i><i style="--c:#1f9e5b;--d:1.2s"></i><i style="--c:#2f7fd6;--d:1.4s"></i><i style="--c:#e0303e;--d:1.6s"></i><i style="--c:#f2b41c;--d:1.8s"></i><i style="--c:#1f9e5b;--d:2.0s"></i><i style="--c:#2f7fd6;--d:2.2s"></i></div>
@@ -695,7 +731,7 @@ const t=document.createElement("div");t.className="fx";t.textContent="+"+add+(co
 for(let k=0;k<18;k++){const p=document.createElement("div");p.className="spark";p.style.cssText=`left:${x}px;top:${y}px;background:${["#e0303e","#f2b41c","#1f9e5b","#2f7fd6"][k%4]};--x:${Math.random()*240-120}px;--y:${Math.random()*200-120}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),700)}}
 
 function show(id){["home","play","end","tree","login"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
-function home(){const n=Q.filter(q=>wrong.has(q[1])).length;$("wrongBtn").textContent=n?`Ôn ${n} câu từng sai`:"Chưa có câu sai nào để ôn";$("wrongBtn").disabled=!n;$("best").textContent=best?"🏆 Kỷ lục: "+best+" điểm":"";show("home");board(tab)}
+function home(){const n=Q.filter(q=>wrong.has(q[1])).length;$("wrongBtn").textContent=n?`🔁 Ôn ${n} câu sai`:"🔁 Chưa có câu sai";$("wrongBtn").disabled=!n;$("best").textContent=best?"🏆 Kỷ lục: "+best+" điểm":"";show("home");board(tab)}
 function start(list,m){if(!list.length)return;mode=m||"";began=Date.now();$("sent").textContent="";queue=shuffle(list);total=queue.length;i=0;first=0;missed=[];seen=new Set();pts=0;combo=0;got=0;streak=0;t0=Date.now();hud();show("play");render()}
 function render(){const q=queue[i];done=false;scrollTo(0,0);$("count").textContent=`Câu ${i+1}/${queue.length}`;$("bar").style.width=(i/queue.length*100)+"%";
 $("tag").textContent=q[0]+(seen.has(q[1])?" · hỏi lại nè":"");$("q").textContent=q[1];$("verdict").textContent="";$("next").hidden=true;
@@ -804,7 +840,7 @@ async function board(m){tab=m;document.querySelectorAll("[data-board]").forEach(
 const note=$("boardNote");if(!API)$("rows").textContent="";
 if(!API){const l=local().filter(r=>r.score>0||r.time).sort((a,b)=>b.score-a.score||b.first-a.first||a.secs-b.secs);draw(l.slice(0,100));note.textContent=l.length?"Bảng này mới tính người chơi trên máy này.":"Chưa có ai trên máy này. Chơi một lượt đi!";return}
 if(!$("rows").children.length)note.textContent="Đang tải…";
-try{const d=await call({action:"top",mode:m});if(tab!==m)return;draw(d.rows.slice(0,100));note.textContent=d.rows.length?"Xếp theo streak dài nhất (quả châu), chơi màn nào cũng tính, không cần làm hết.":"Chưa có ai. Mở hàng đi!"}catch(x){if(tab!==m)return;if(!board.r){board.r=1;note.textContent="Mạng hơi chậm, đang tải lại…";setTimeout(()=>{board(m).finally(()=>{board.r=0})},2500);return}note.textContent="Mạng chậm quá, bảng sẽ tự tải lại sau ít giây."}}
+try{const d=await call({action:"top",mode:m});if(tab!==m)return;draw(d.rows.slice(0,100));note.textContent=d.rows.length?"Xếp theo streak dài nhất 🔴":"Chưa có ai. Mở hàng đi!"}catch(x){if(tab!==m)return;if(!board.r){board.r=1;note.textContent="Mạng hơi chậm, đang tải lại…";setTimeout(()=>{board(m).finally(()=>{board.r=0})},2500);return}note.textContent="Mạng chậm quá, bảng sẽ tự tải lại sau ít giây."}}
 
 
 // ===== Giao diện kiểu Duolingo (chỉ hiển thị) =====
@@ -868,7 +904,7 @@ function pump(){if(popOpen||!pq.length)return;const o=pq[0];if(!o.now&&!$("play"
   const pa=pop.querySelector(".pa");pa.textContent="";(o.buttons||[{t:"OK"}]).forEach((x,k)=>{const bt=el("button",k?"wide":"main",x.t);bt.onclick=()=>{close();x.f&&x.f()};pa.appendChild(bt)});
   pop.className=o.kind||"";pop.hidden=false;pa.firstChild&&pa.firstChild.focus()}
 function close(){pop.hidden=true;popOpen=false;setTimeout(pump,200)}
-addEventListener("keydown",e=>{if(!pop.hidden&&e.key==="Escape"){e.stopImmediatePropagation();close()}if(!pop.hidden&&e.key===" "){e.preventDefault();e.stopImmediatePropagation()}},true);
+addEventListener("keydown",e=>{if(!pop.hidden&&e.key==="Escape"){e.stopImmediatePropagation();close()}if(!pop.hidden&&e.key===" "&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();e.stopImmediatePropagation()}},true);
 function toast(t){const x=el("div","toast",t);document.body.appendChild(x);setTimeout(()=>x.remove(),2600)}
 const social=()=>!!(API&&me&&me.pin);
 // Nút rủ bạn + số châu + lời thách đang chờ
@@ -938,7 +974,7 @@ const _pick4=pick;pick=function(btn){const was=done;_pick4(btn);if(!was)store(CK
   const more=el("div","more");$("social").after(more);more.append($("wrongBtn"),$("treeBtn"))})();
 
 // ===== Khung lưu ý =====
-(function(){const n=el("div","note","📖 Các câu hỏi được tổng hợp từ Kinh Thánh (bản Truyền Thống 1925), chỉ mang tính tham khảo để ôn tập, không phải đề thi chính thức.");
+(function(){const n=el("div","note","📖 Câu hỏi tổng hợp từ Kinh Thánh (bản 1925), chỉ để tham khảo, không phải đề thi.");
   const h=$("home").querySelector(".head");if(h)h.after(n);const l=$("login").querySelector("h1");if(l)l.after(n.cloneNode(true))})();
 
 // ===== Trò chuyện =====
@@ -958,6 +994,42 @@ cp.querySelector(".cf").onsubmit=async e=>{e.preventDefault();const t=ci.value.t
   try{const d=await call({action:"say",name:me.name,pin:me.pin,text:t,since:chatT});addMsgs(d.msgs)}catch(x){ci.value=t;toast(x.message)}};
 addEventListener("keydown",e=>{if(!cp.hidden&&e.key==="Escape")chatClose()},true);
 const _show3=show;show=function(id){_show3(id);if(id==="play"){cp.hidden=true;clearInterval(chatTimer)}cb.hidden=id==="play"||!cp.hidden};
+
+// ===== Thanh tab dưới đáy kiểu Duolingo =====
+(function(){const h=$("home");
+  const tag=(e,t)=>{if(e)e.dataset.tab=t};
+  [...h.children].forEach(e=>tag(e,"thi"));tag($("board"),"bxh");
+  const meBox=el("div","mebox");meBox.dataset.tab="toi";const mh=el("h2",null,"🎁 Của tôi");meBox.append(mh,$("who"),$("best"),mine);h.insertBefore(meBox,h.firstChild.nextSibling);
+  window.meBox=meBox;
+  const nav=el("nav","tabbar");nav.setAttribute("aria-label","Chuyển mục");
+  [["thi","📝","Luyện thi"],["bxh","🏆","Xếp hạng"],["chat","💬","Trò chuyện"],["toi","🎁","Của tôi"]].forEach(([k,i,t])=>{const b=el("button","tb");b.dataset.v=k;b.innerHTML='<span class="ti">'+i+'</span><span class="tt"></span>';b.querySelector(".tt").textContent=t;if(k==="chat")b.insertAdjacentHTML("beforeend",'<i class="dot" hidden></i>');b.onclick=()=>tabTo(k);nav.appendChild(b)});
+  document.body.appendChild(nav);cb.remove();
+})();
+let curTab="thi";
+function tabTo(k){if(k==="chat"&&!social()){toast("Đăng nhập để trò chuyện nha");return}
+  curTab=k;document.querySelectorAll(".tabbar .tb").forEach(b=>b.classList.toggle("on",b.dataset.v===k));
+  if(k==="chat"){$("home").dataset.v="chat";cp.classList.add("page");chatOpen()}else{$("home").dataset.v=k;if(!cp.hidden){cp.hidden=true;clearInterval(chatTimer)}if(k==="bxh")board(tab)}
+  scrollTo(0,0)}
+chatBadge=function(last){const d=document.querySelector(".tabbar .dot");if(d)d.hidden=!(last>chatSeen)||curTab==="chat"};
+chatClose=function(){tabTo("thi")};
+const _show4=show;show=function(id){_show4(id);const nav=document.querySelector(".tabbar");if(nav)nav.hidden=id!=="home";if(id!=="home"){cp.hidden=true;clearInterval(chatTimer)}else if(curTab==="chat"){cp.hidden=false}};
+drawSocial=(function(orig){return function(){orig();const inv2=box.querySelector(".inv");if(inv2)meBox.appendChild(inv2)}})(drawSocial);
+tabTo("thi");
+// Hồ sơ trong tab Của tôi
+[$("who"),$("best"),mine].forEach(e=>{if(e)delete e.dataset.tab});
+const prof=el("div","prof");meBox.insertBefore(prof,meBox.children[1]);
+function drawProf(){prof.textContent="";if(!me)return;const f=el("span","pf");f.innerHTML=face(me.av|0);const info=el("div");info.append(el("b",null,me.name));
+  const sw=el("button","wide swap","Đổi người chơi");sw.onclick=()=>$("who").click();info.appendChild(sw);prof.append(f,info);
+  const st=el("div","stats");[["Streak hiện tại",savedCombo()],["Kỷ lục streak",+me.best||0],["Châu được tặng",me.chau|0],["Châu để tặng",me.giftLeft|0]].forEach(([l,v])=>{const c=el("div");c.append(el("b",null,String(v)),el("small",null,l));st.appendChild(c)});prof.appendChild(st)}
+drawSocial=(function(orig){return function(){orig();drawProf()}})(drawSocial);
+$("who").hidden=true;drawProf();
+
+// Bớt chữ
+(function(){const t=$("total");if(t&&t.parentNode){t.parentNode.dataset.tab="none";t.parentNode.hidden=true}$("treeBtn").textContent="🌳 Gia phổ"})();
+
+// Khóa zoom (iOS bỏ qua user-scalable nên chặn thêm cử chỉ)
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 
 const MILE=new Set([5,10,15,20,25,30,40,50,60,75,100,130]);
 const _render=render;render=function(){$("play").classList.remove("ans");$("sheet").className="";$("cele").hidden=true;_render()};
