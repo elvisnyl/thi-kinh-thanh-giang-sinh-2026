@@ -113,7 +113,16 @@ button:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
 #sheet.no #verdict{font-size:18px;line-height:1.3}
 #cele .mascot{width:170px;animation:bob 1s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-10px) rotate(3deg)}}@keyframes fade{from{opacity:0}}
-/* Thẻ chuỗi ngày */
+/* Bảng xếp hạng: làm nổi người dẫn đầu */
+#board{margin:14px 0 4px;background:linear-gradient(160deg,#5b3df5,#7b4dff);border-radius:24px;padding:14px 14px 10px;box-shadow:0 6px 0 #3a22b8;color:#fff}
+#board h2{color:#fff;margin:0 0 4px;font-size:22px}#board #boardNote{color:#e6dcff;font-size:13px;margin:0 0 6px}
+#rows li{color:var(--ink);background:#fff;border:0;border-bottom:4px solid #0002;margin-top:8px}
+#rows li:first-child{position:relative;background:linear-gradient(135deg,#ffe27a,#ffb23d);border-bottom-color:#d98a0b;padding:16px 14px 14px;margin-top:22px;transform:scale(1.02)}
+#rows li:first-child::after{content:"👑 Quán quân";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#e8414b;color:#fff;font:900 13px Nunito,sans-serif;padding:3px 12px;border-radius:99px;box-shadow:0 3px 0 #b52a33;white-space:nowrap}
+#rows li:first-child>svg{width:58px;height:58px}#rows li b{white-space:nowrap}#rows li:first-child .n{font-size:19px;font-weight:900;color:#5a3a00}#rows li:first-child small{color:#7a5410}
+#rows li:first-child b{font-size:26px;color:#b52a33}
+#rows li.me:not(:first-child){background:#ddf4ff}
+/* (đã bỏ thẻ chuỗi ngày) */
 .week{margin:14px 0 6px;background:linear-gradient(135deg,#ff9600,#ffb800);border-radius:22px;padding:14px 16px;color:#fff;box-shadow:0 5px 0 #d97a00;display:grid;grid-template-columns:1fr auto;align-items:center}
 .week .d{font:900 30px/1 Nunito,sans-serif;display:flex;align-items:center;gap:8px}.week .t{font-weight:800;opacity:.95}
 .week .row{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:12px;background:#ffffff33;border-radius:99px;padding:6px 8px}
@@ -698,7 +707,7 @@ function mascot(cls){return`<svg class="${cls||""}" viewBox="0 0 120 130" aria-h
   const c=document.createElement("div");c.id="cele";c.hidden=true;c.innerHTML=mascot("mascot")+'<div class="big" id="celeN"></div><div class="lbl">câu đúng liên tiếp!</div><div class="sub" id="celeS"></div><button class="main" id="celeB">Tiếp tục</button>';document.body.appendChild(c);
   $("celeB").onclick=()=>{c.hidden=true};c.addEventListener("click",e=>{if(e.target===c)c.hidden=true});
   // Thẻ chuỗi ngày
-  const w=document.createElement("div");w.className="week";w.id="week";const best=$("best");best.parentNode.insertBefore(w,best.nextSibling);
+  const best=$("best");best.parentNode.insertBefore($("board"),best.nextSibling);
   // Màn kết thúc có bé quả châu
   const st=$("stars");st.insertAdjacentHTML("beforebegin",mascot("hero"));
 })();
@@ -712,9 +721,8 @@ for(let k=0;k<7;k++){const x=new Date(start);x.setDate(start.getDate()+k);const 
 $("week").innerHTML=`<div><div class="d">${bauble(30)} ${n} ngày</div><div class="t">${n?(s.has(dkey(t))?"Hôm nay đã luyện rồi, giỏi quá!":"Luyện hôm nay để giữ chuỗi nha!"):"Bắt đầu chuỗi ngày luyện thi nào!"}</div></div>${mascot("m")}<div class="row">${row}</div>`}
 const MILE=new Set([5,10,15,20,25,30,40,50,60,75,100,130]);
 const _render=render;render=function(){$("play").classList.remove("ans");$("sheet").className="";$("cele").hidden=true;_render()};
-const _pick=pick;pick=function(btn){const was=done;_pick(btn);if(was)return;markDay();const ok=btn.x.ok;$("sheet").className=ok?"":"no";$("play").classList.add("ans");
+const _pick=pick;pick=function(btn){const was=done;_pick(btn);if(was)return;const ok=btn.x.ok;$("sheet").className=ok?"":"no";$("play").classList.add("ans");
 if(ok&&MILE.has(combo)){$("celeN").textContent=combo;$("celeS").textContent=combo>=20?"Đỉnh của chóp! Giữ lửa Giáng Sinh nha 🎄":"Đang vào guồng rồi đó!";const at=i;setTimeout(()=>{if(at===i&&!$("play").hidden)$("cele").hidden=false},450)}};
-const _show=show;show=function(id){_show(id);if(id==="home")drawWeek()};
 addEventListener("keydown",e=>{if(!$("cele").hidden&&(e.key===" "||e.key==="Enter")){e.preventDefault();e.stopImmediatePropagation();$("cele").hidden=true}},true);
 greet();me?home():login();
 </script>
