@@ -65,6 +65,72 @@ body{overscroll-behavior:none;background:linear-gradient(#0b1f2e,#0d2a22 60%,#12
 #next{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 5px 0 #7d1520,0 8px 24px #0006}
 @media (hover:none),(pointer:coarse){.kbd{display:none}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{--g:#3dbb3d;--gd:#2a8f2a;--r:#e8414b;--rd:#b52a33;--gold:#ffc23d;--goldd:#d99a0b;--ink:#3c3c3c;--mute:#7a7a7a;--line:#e5e5e5;--bg:#fff;--card:#fff;--ok:#d7ffb8;--no:#ffdfe0;--pine:#1f8a33;--berry:#e8414b}
+html{background:#2a1a6e}
+body{font:700 16px/1.5 Nunito,"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 60% at 50% 0%,#7b4dff 0%,#4b2bc8 35%,#2a1a6e 75%) no-repeat,#2a1a6e}
+h1,h2,.rank,.score,#q{font-family:Nunito,system-ui,sans-serif!important;font-weight:900!important;letter-spacing:-.01em}
+main{background:#fff;border-radius:28px;box-shadow:0 10px 0 #1b0f4d,0 20px 50px #0006;border:0}
+main::before{height:8px;background:repeating-linear-gradient(45deg,#e8414b 0 12px,#fff 12px 24px);opacity:.9}
+.deco{display:none}
+h1{color:var(--ink)!important;font-size:28px!important}h2{color:var(--ink)}
+.mute{color:var(--mute)}
+button{font-family:inherit;font-weight:800;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;box-shadow:none!important;background:#fff;color:var(--ink);transition:transform .06s,border-width .06s}
+button:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
+.main{background:var(--g)!important;border-color:var(--gd)!important;color:#fff!important;text-transform:uppercase;letter-spacing:.04em;font-weight:900}
+.wide{color:#1cb0f6}
+#wrongBtn,#treeBtn{color:var(--ink)}
+.chips button{color:var(--ink);font-weight:800}
+.hud{gap:8px}.hud div{background:#fff!important;color:var(--ink)!important;border:2px solid var(--line);border-bottom-width:4px;box-shadow:none!important;border-radius:16px;font-weight:800;color:var(--mute)!important}
+.hud b{color:var(--ink);font-size:22px;font-weight:900}.hud .fire b{color:var(--r)}.hud div:first-child b{color:#e0a400}.hud div:last-child b{color:var(--g)}
+.bar{height:16px;border:0!important;background:#e5e5e5;border-radius:99px}.bar i{background:linear-gradient(#7ee05f,#3dbb3d)!important;border-radius:99px;box-shadow:inset 0 -4px 0 #0001,inset 0 3px 0 #fff6}
+.opt{border-radius:16px;font-weight:700;font-size:17px}
+.opt small{font-weight:600}
+.opt.ok{background:var(--ok)!important;border-color:#58cc02!important;color:#3d7a00}
+.opt.no{background:var(--no)!important;border-color:#ff4b4b!important;color:#c92a2a}
+.opt small.long{color:var(--ink);font-weight:600}
+#tag{font-weight:800;color:#a560e8;text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+.top button{padding:6px 12px}
+/* Thanh phản hồi dưới đáy như Duolingo */
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(110%);transition:transform .25s cubic-bezier(.2,.9,.3,1.2);padding:16px 18px calc(16px + env(safe-area-inset-bottom));background:#d7ffb8;border-top:2px solid #b8f28b}
+#sheet>div{max-width:640px;margin:0 auto}
+#play.ans #sheet{transform:none}
+#play.ans{padding-bottom:170px}
+#sheet.no{background:#ffdfe0;border-top-color:#ffc1c1}
+#verdict{font:900 22px Nunito,sans-serif;margin:0 0 10px;color:#58a700;display:flex;align-items:center;gap:10px}
+#sheet.no #verdict{color:#ea2b2b}
+#verdict::before{content:"✓";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#58cc02;font-size:20px;flex:none}
+#sheet.no #verdict::before{content:"✕";color:#ff4b4b}
+#sheet #next{position:static;margin:0;box-shadow:none}
+#sheet.no #next{background:var(--r)!important;border-color:var(--rd)!important}
+/* Màn ăn mừng streak */
+#cele{position:fixed;inset:0;z-index:30;display:grid;place-items:center;align-content:center;gap:6px;background:radial-gradient(80% 60% at 50% 35%,#8a5cff,#4b2bc8 55%,#2a1a6e);color:#fff;text-align:center;animation:fade .2s}
+#cele[hidden]{display:none}
+#cele .big{font:900 96px/1 Nunito,sans-serif;background:linear-gradient(#ffe27a,#ff9a3d);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:6px #fff;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #0003)}
+#cele .lbl{font:900 26px Nunito,sans-serif}#cele .sub{font-weight:700;opacity:.85;margin-bottom:18px}
+#cele button{width:min(320px,85vw)}
+#sheet.no #verdict{font-size:18px;line-height:1.3}
+#cele .mascot{width:170px;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px) rotate(3deg)}}@keyframes fade{from{opacity:0}}
+/* Thẻ chuỗi ngày */
+.week{margin:14px 0 6px;background:linear-gradient(135deg,#ff9600,#ffb800);border-radius:22px;padding:14px 16px;color:#fff;box-shadow:0 5px 0 #d97a00;display:grid;grid-template-columns:1fr auto;align-items:center}
+.week .d{font:900 30px/1 Nunito,sans-serif;display:flex;align-items:center;gap:8px}.week .t{font-weight:800;opacity:.95}
+.week .row{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:12px;background:#ffffff33;border-radius:99px;padding:6px 8px}
+.week .row span{display:grid;justify-items:center;font-size:12px;font-weight:900;gap:3px;width:34px}
+.week .row i{width:24px;height:24px;border-radius:50%;border:3px solid #fff8;display:grid;place-items:center;font-style:normal;font-size:13px}
+.week .row i.on{background:#fff;color:#ff9600;border-color:#fff}
+.week .row span.today{text-decoration:underline 3px}
+.week .m{width:64px;height:64px}
+.hero{width:130px!important;height:130px!important}
+#home h1{color:var(--ink)!important}
+.stars{color:var(--gold)}
+#rows li{border-radius:16px;border-bottom-width:4px}#rows li.me{background:#ddf4ff;border-color:#84d8ff}
+input{border-radius:14px;font-family:inherit;font-weight:700;background:#f7f7f7}
+#avs button{border-radius:14px}#avs button[aria-pressed=true]{border-color:#1cb0f6;background:#ddf4ff}
+.fx{font-family:Nunito,sans-serif;font-weight:900;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){#cele .mascot{animation:none}#sheet{transition:none}}
+</style>
 </head>
 <body><div class="snow" id="snow" aria-hidden="true"></div><main>
 <div class="deco" aria-hidden="true"><i style="--c:#e0303e;--d:0.0s"></i><i style="--c:#f2b41c;--d:0.2s"></i><i style="--c:#1f9e5b;--d:0.4s"></i><i style="--c:#2f7fd6;--d:0.6s"></i><i style="--c:#e0303e;--d:0.8s"></i><i style="--c:#f2b41c;--d:1.0s"></i><i style="--c:#1f9e5b;--d:1.2s"></i><i style="--c:#2f7fd6;--d:1.4s"></i><i style="--c:#e0303e;--d:1.6s"></i><i style="--c:#f2b41c;--d:1.8s"></i><i style="--c:#1f9e5b;--d:2.0s"></i><i style="--c:#2f7fd6;--d:2.2s"></i></div>
@@ -621,6 +687,35 @@ if(!API){const l=local().filter(r=>r.score>0||r.time).sort((a,b)=>b.score-a.scor
 note.textContent="Đang tải…";
 try{const d=await call({action:"top",mode:m});if(tab!==m)return;draw(d.rows.slice(0,10));note.textContent=d.rows.length?"Xếp theo streak dài nhất (quả châu), chơi màn nào cũng tính, không cần làm hết.":"Chưa có ai. Mở hàng đi!"}catch(x){if(tab===m)note.textContent="Chưa tải được bảng: "+x.message}}
 
+
+// ===== Giao diện kiểu Duolingo (chỉ hiển thị) =====
+function mascot(cls){return`<svg class="${cls||""}" viewBox="0 0 120 130" aria-hidden="true"><rect x="47" y="4" width="26" height="18" rx="5" fill="#ffc23d"/><rect x="47" y="16" width="26" height="6" fill="#d99a0b"/><circle cx="60" cy="6" r="6" fill="none" stroke="#d99a0b" stroke-width="4"/><circle cx="60" cy="74" r="50" fill="#e8414b"/><path d="M14 66q46 22 92 0v14q-46 22-92 0z" fill="#ffc23d"/><ellipse cx="38" cy="50" rx="10" ry="14" fill="#fff" opacity=".35" transform="rotate(-25 38 50)"/><ellipse cx="45" cy="88" rx="10" ry="12" fill="#fff"/><ellipse cx="75" cy="88" rx="10" ry="12" fill="#fff"/><circle cx="47" cy="90" r="6" fill="#2b2b2b"/><circle cx="73" cy="90" r="6" fill="#2b2b2b"/><circle cx="49" cy="88" r="2" fill="#fff"/><circle cx="75" cy="88" r="2" fill="#fff"/><path d="M52 104q8 7 16 0" stroke="#7a1a20" stroke-width="4" fill="#ff8a95" stroke-linecap="round"/><ellipse cx="32" cy="100" rx="6" ry="4" fill="#ff8a95"/><ellipse cx="88" cy="100" rx="6" ry="4" fill="#ff8a95"/></svg>`}
+(function(){
+  const hero=document.querySelector("#home .hero");if(hero)hero.outerHTML=mascot("hero");
+  // Thanh phản hồi dưới đáy
+  const sh=document.createElement("div");sh.id="sheet";const inner=document.createElement("div");inner.append($("verdict"),$("next"));sh.appendChild(inner);$("play").appendChild(sh);
+  // Màn ăn mừng streak
+  const c=document.createElement("div");c.id="cele";c.hidden=true;c.innerHTML=mascot("mascot")+'<div class="big" id="celeN"></div><div class="lbl">câu đúng liên tiếp!</div><div class="sub" id="celeS"></div><button class="main" id="celeB">Tiếp tục</button>';document.body.appendChild(c);
+  $("celeB").onclick=()=>{c.hidden=true};c.addEventListener("click",e=>{if(e.target===c)c.hidden=true});
+  // Thẻ chuỗi ngày
+  const w=document.createElement("div");w.className="week";w.id="week";const best=$("best");best.parentNode.insertBefore(w,best.nextSibling);
+  // Màn kết thúc có bé quả châu
+  const st=$("stars");st.insertAdjacentHTML("beforebegin",mascot("hero"));
+})();
+const DK="gs-quiz-days";
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function days(){try{return new Set(JSON.parse(localStorage.getItem(DK)||"[]"))}catch(e){return new Set()}}
+function markDay(){const s=days(),k=dkey(new Date());if(!s.has(k)){s.add(k);try{localStorage.setItem(DK,JSON.stringify([...s].slice(-400)))}catch(e){}}}
+function drawWeek(){const s=days(),t=new Date();let n=0,d=new Date(t);if(!s.has(dkey(d)))d.setDate(d.getDate()-1);while(s.has(dkey(d))){n++;d.setDate(d.getDate()-1)}
+const lab=["CN","T2","T3","T4","T5","T6","T7"],start=new Date(t);start.setDate(t.getDate()-t.getDay());let row="";
+for(let k=0;k<7;k++){const x=new Date(start);x.setDate(start.getDate()+k);const on=s.has(dkey(x));row+=`<span class="${k===t.getDay()?"today":""}">${lab[k]}<i class="${on?"on":""}">${on?"✓":""}</i></span>`}
+$("week").innerHTML=`<div><div class="d">${bauble(30)} ${n} ngày</div><div class="t">${n?(s.has(dkey(t))?"Hôm nay đã luyện rồi, giỏi quá!":"Luyện hôm nay để giữ chuỗi nha!"):"Bắt đầu chuỗi ngày luyện thi nào!"}</div></div>${mascot("m")}<div class="row">${row}</div>`}
+const MILE=new Set([5,10,15,20,25,30,40,50,60,75,100,130]);
+const _render=render;render=function(){$("play").classList.remove("ans");$("sheet").className="";$("cele").hidden=true;_render()};
+const _pick=pick;pick=function(btn){const was=done;_pick(btn);if(was)return;markDay();const ok=btn.x.ok;$("sheet").className=ok?"":"no";$("play").classList.add("ans");
+if(ok&&MILE.has(combo)){$("celeN").textContent=combo;$("celeS").textContent=combo>=20?"Đỉnh của chóp! Giữ lửa Giáng Sinh nha 🎄":"Đang vào guồng rồi đó!";setTimeout(()=>{$("cele").hidden=false},450)}};
+const _show=show;show=function(id){_show(id);if(id==="home")drawWeek()};
+addEventListener("keydown",e=>{if(!$("cele").hidden&&(e.key===" "||e.key==="Enter")){e.preventDefault();e.stopImmediatePropagation();$("cele").hidden=true}},true);
 greet();me?home():login();
 </script>
 </body></html>
