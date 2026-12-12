@@ -843,6 +843,12 @@ async function endDuel(quit){const d=duel;duel=null;const secs=Math.max(1,Math.r
       popup({now:true,kind:w===false?"":"win",title:w===null?"🤝 Hòa rồi!":w?"🏆 Bạn thắng "+r.opp+"!":"😅 "+r.opp+" thắng lần này",body:"Bạn: "+a[0]+"/"+n+" ("+fmtT(a[1])+") · "+r.opp+": "+b[0]+"/"+n+" ("+fmtT(b[1])+")",buttons:[{t:"Thách lại",f:()=>askDuel(r.opp)},{t:"Về trang đầu",f:home}]})}}
   catch(e){popup({now:true,title:"Chưa gửi được kết quả",body:mineTxt+" "+e.message})}}
 
+// Streak giữ qua các lần chơi, chỉ về 0 khi trả lời sai
+const CK=()=>"gs-quiz-combo:"+(me?me.name:"");
+function savedCombo(){try{return Math.max(0,+localStorage.getItem(CK())||0)}catch(e){return 0}}
+const _start=start;start=function(list,m){_start(list,m);combo=savedCombo();streak=combo;hud()};
+const _pick4=pick;pick=function(btn){const was=done;_pick4(btn);if(!was)store(CK(),String(combo))};
+
 const MILE=new Set([5,10,15,20,25,30,40,50,60,75,100,130]);
 const _render=render;render=function(){$("play").classList.remove("ans");$("sheet").className="";$("cele").hidden=true;_render()};
 const _pick=pick;pick=function(btn){const was=done;_pick(btn);if(was)return;const ok=btn.x.ok;$("sheet").className=ok?"":"no";$("play").classList.add("ans");
