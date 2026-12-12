@@ -283,17 +283,16 @@ body.has-ticker{padding-bottom:calc(78px + env(safe-area-inset-bottom))!importan
 .stats b{font-size:22px;color:#d93a44}.stats small{display:block;color:var(--mute);font-weight:700;font-size:12px}
 .mebox .mychau{display:none}
 </style><style>html,body,button,input,textarea{touch-action:manipulation}input,textarea{font-size:16px!important}</style><style>
-.duelbox{margin-top:16px;background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:12px}
-.duelbox h2{margin:0 0 8px;font-size:18px}
-.dc{border-top:1px solid #eee;padding:10px 0}.dc:first-child{border-top:0}
-.dr{display:flex;align-items:center;gap:6px}
-.ds{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
-.ds b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ds small{font-size:11px;color:var(--mute)}
-.df svg{width:38px;height:38px;display:block}
-.ds.win b{color:#58a700}.ds.lose{opacity:.6}
-.dm{flex:none;text-align:center;min-width:76px}.dm strong{display:block;font-size:26px;font-weight:900;color:#1cb0f6}.dm small{font-size:11px;color:var(--mute)}
-.dw{text-align:center;font-size:12px;font-weight:700;color:#777;margin-top:4px}
+.duelbox{margin:4px 0 12px}
+.duelbox .dh{font-weight:800;font-size:13px;color:#777;margin:0 2px 6px}
+.dl{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.dl::-webkit-scrollbar{display:none}
+.dc{flex:none;width:118px;background:#fff;border:2px solid #e5e5e5;border-radius:14px;padding:6px 6px 5px;text-align:center}
+.dr{display:flex;align-items:center;justify-content:center;gap:4px}
+.dr strong{font-size:17px;font-weight:900;color:#1cb0f6;min-width:38px}
+.df svg{width:26px;height:26px;display:block}.df.lose{opacity:.45}
+.dn2{display:flex;justify-content:space-between;gap:4px;font-size:11px;font-weight:700;color:#777;margin-top:2px}
+.dn2 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dn2 .win{color:#58a700}
+.dc small{display:block;font-size:10px;color:#aaa;font-weight:700}
 </style>
 </head>
 <body><div class="snow" id="snow" aria-hidden="true"></div><main>
@@ -1045,23 +1044,21 @@ $("who").hidden=true;drawProf();
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 
-// ===== Khung kết quả thách đấu =====
+// ===== Khung kết quả thách đấu (gọn, trên bảng xếp hạng) =====
 (function(){const b=$("board");if(!b)return;
   const box=el("div","duelbox");box.id="duels";box.dataset.tab="bxh";box.hidden=true;
-  box.append(el("h2",null,"⚔️ Kết quả thách đấu"));const list=el("div","dl");box.appendChild(list);
-  b.after(box);
-  const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?"vừa xong":m<60?m+" phút trước":m<1440?Math.floor(m/60)+" giờ trước":Math.floor(m/1440)+" ngày trước"};
-  const tm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-  window.drawDuels=function(ds,rows){if(!ds)return;list.textContent="";box.hidden=false;
+  box.append(el("div","dh","⚔️ Thách đấu gần đây"));const list=el("div","dl");box.appendChild(list);
+  b.before(box);
+  const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?"vừa xong":m<60?m+" phút":m<1440?Math.floor(m/60)+" giờ":Math.floor(m/1440)+" ngày"};
+  window.drawDuels=function(ds,rows){if(!ds)return;list.textContent="";box.hidden=!ds.length;
     const av={};(rows||[]).forEach(r=>av[r.name]=r.av|0);
-    if(!ds.length){list.appendChild(el("p","mute","Chưa có trận nào xong. Bấm ⚔️ Thi đấu để thách bạn bè nha!"));return}
     ds.forEach(d=>{const wa=d.sa!==d.sb?d.sa>d.sb:d.ta!==d.tb?d.ta<d.tb:null;
-      const row=el("div","dr");
-      const side=(n,s,t,w)=>{const c=el("div","ds"+(w===true?" win":w===false?" lose":""));const f=el("span","df");f.innerHTML=face(av[n]|0);c.append(f,el("b",null,n),el("small",null,tm(t)));return c};
-      const mid=el("div","dm");mid.append(el("strong",null,d.sa+" – "+d.sb),el("small",null,wa===null?"Hòa":"/"+d.n+" câu"));
-      row.append(side(d.a,d.sa,d.ta,wa===null?null:wa),mid,side(d.b,d.sb,d.tb,wa===null?null:!wa));
-      const w=el("div","dw",(wa===null?"🤝 Hòa":"🏆 "+(wa?d.a:d.b)+" thắng")+" · "+ago(d.t));
-      const wrap=el("div","dc");wrap.append(row,w);list.appendChild(wrap)})};
+      const c=el("div","dc");const top=el("div","dr");
+      const f=(n,w)=>{const x=el("span","df"+(w===false?" lose":""));x.innerHTML=face(av[n]|0);return x};
+      top.append(f(d.a,wa===null?null:wa),el("strong",null,d.sa+"–"+d.sb),f(d.b,wa===null?null:!wa));
+      const nm=el("div","dn2");const na=el("span",wa===true?"win":null,d.a),nb=el("span",wa===false?"win":null,d.b);nm.append(na,nb);
+      c.append(top,nm,el("small",null,(wa===null?"Hòa · ":"")+ago(d.t)));
+      c.title=d.a+" "+d.sa+" – "+d.sb+" "+d.b;list.appendChild(c)})};
   const c0=call;call=async function(q){const d=await c0(q);if(q&&q.action==="top"&&d&&d.duels)drawDuels(d.duels,d.rows);return d};
 })();
 
