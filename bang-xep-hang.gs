@@ -13,9 +13,15 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     const d = JSON.parse(e.postData.contents);
-    lock.waitLock(20000);
-    if (d.action === 'top') return out({ ok: true, rows: top(d.mode), feed: feed() });
-    const user = auth(d.name, d.pin, d.action === 'login');
+    // Đọc bảng không cần xếp hàng; giữ kết quả 10 giây cho nhanh
+    if (d.action === 'top') {
+      const c = CacheService.getScriptCache(), k = 'top:' + d.mode;
+      let j = c.get(k);
+      if (!j) { j = JSON.stringify({ ok: true, rows: top(d.mode), feed: feed() }); try { c.put(k, j, 10); } catch (x) {} }
+      return ContentService.createTextOutput(j).setMimeType(ContentService.MimeType.JSON);
+    }
+    lock.waitLock(10000);
+    const user = auth(d.name, d.pin, d.action === 'login', d.av);
     if (d.action === 'login') { if (NEW_USER) welcome(user, d.ref); return out({ ok: true, name: user }); }
     if (d.action === 'inbox') return out(Object.assign({ ok: true }, inbox(user)));
     if (d.action === 'challenge') return out(Object.assign({ ok: true }, challenge(user, d.to)));
@@ -49,7 +55,7 @@ function sheet(name, head) {
 
 let NEW_USER = false;
 
-function auth(name, pin, create) {
+function auth(name, pin, create, av) {
   name = String(name || '').normalize('NFC').trim().replace(/\s+/g, ' ');
   if (!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,19}$/u.test(name)) throw new Error('Biệt danh không hợp lệ');
   pin = String(pin || '');
@@ -70,7 +76,7 @@ function auth(name, pin, create) {
   }
   if (!create) throw new Error('Chưa đăng nhập');
   if (s.getLastRow() > 500) throw new Error('Đã đủ người chơi');
-  s.appendRow([name, hash]);
+  s.appendRow([name, hash, Math.min(63, Math.max(0, Math.floor(Number(av)) || 0))]);
   NEW_USER = true;
   return name;
 }
@@ -120,10 +126,16 @@ function better(a, b) {
 function top(mode) {
   const t = {}, p = {}, on = {}, now = Date.now(), c = chauMap();
   times().getDataRange().getValues().slice(1).forEach(r => { t[r[0]] = Number(r[1]) || 0; p[r[0]] = Number(r[2]) || 0; on[r[0]] = now - (Number(r[3]) || 0) < 75000; });
-  return scores().getDataRange().getValues().slice(1)
-    .filter(r => r[1] === mode)
+  const rows = scores().getDataRange().getValues().slice(1).filter(r => r[1] === mode);
+  const has = {};
+  rows.forEach(r => { has[r[0]] = 1; });
+  // Người mới vào chưa có streak vẫn hiện, xếp cuối
+  sheet('nguoi_choi', ['ten', 'ma_pin', 'mat_thu']).getDataRange().getValues().slice(1).forEach(u => {
+    if (!has[u[0]]) rows.push([u[0], mode, 0, 0, 0, 0, '', Number(u[2]) || 0]);
+  });
+  return rows
     .sort((a, b) => b[2] - a[2] || b[3] - a[3] || a[5] - b[5])
-    .slice(0, 50)
+    .slice(0, 100)
     .map(r => ({ name: String(r[0]), score: r[2], first: r[3], total: r[4], secs: r[5], av: r[7], time: t[r[0]] || 0, pts: p[r[0]] || 0, online: !!on[r[0]], chau: c[r[0]] || 0 }));
 }
 
