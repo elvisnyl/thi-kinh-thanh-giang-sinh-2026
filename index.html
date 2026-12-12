@@ -891,7 +891,7 @@ const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt
 const tk=el("div");tk.id="ticker";tk.setAttribute("aria-live","off");const tkIn=el("span");tk.appendChild(tkIn);document.body.prepend(tk);document.body.classList.add("has-ticker");
 let feedTxt=[],liveTxt=[];
 function setTicker(){const items=liveTxt.concat(feedTxt);const t=(items.length?items:["🎄 Chào mừng đến Thi thử Kinh Thánh Giáng Sinh 2026! Thách bạn bè, tặng châu, cùng nhau luyện thi nha!"]).join("     ✦     ");
-  if(tkIn.textContent===t)return;tkIn.textContent=t;tkIn.style.animationDuration=Math.max(18,t.length/7)+"s"}
+  if(tkIn.textContent===t)return;tkIn.textContent=t;tkIn.style.animationDuration=Math.max(10,t.length/12)+"s"}
 setTicker();
 const _call=call;call=async function(b){const d=await _call(b);if(b&&b.action==="top"&&d){feedTxt=d.feed||[];liveTxt=(d.rows||[]).filter(r=>r.online).map(r=>"🟢 "+r.name+" đang học");setTicker()}return d};
 // Popup
