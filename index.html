@@ -215,6 +215,37 @@ details{background:#fff!important;border:2px solid #f0e6d8!important}
 #rows .acts{display:flex;gap:4px;margin:0!important;flex:none}
 #rows .act{padding:2px 6px!important;font-size:14px!important;border-radius:10px!important;line-height:1.2}
 .live{font-size:10px!important;margin-left:4px!important}.mv{font-size:10px!important;height:16px!important;margin-left:4px!important;padding:0 6px!important;min-width:28px;justify-content:center;border-radius:99px!important}
+</style><style>
+/* Nút nhỏ phẳng, màu đặc */
+.acts-main .wide,.more button,.chips button,.inv,.act,.pend button.wide,#pop .wide{border:0!important;box-shadow:none!important;transform:none!important}
+.acts-main .wide{background:#e7f6ff!important;color:#0b8bd1!important}
+.acts-main .duelbtn{background:#efe9ff!important;color:#6a3df0!important}
+.more button{background:#f3ece2!important;color:#5b4a36!important}
+.chips button{background:#fff0d6!important;color:#9a5b00!important}
+.inv{background:#ffe5e7!important;color:#d93a44!important}
+#rows .act{background:#fff0d6!important;border:0!important}
+.pend button.wide,#pop .wide{background:#f1f1f1!important;color:#555!important}
+.acts-main .wide:active,.more button:active,.chips button:active,.act:active{filter:brightness(.92)}
+main{padding-bottom:96px!important}
+/* Lưu ý */
+.note{background:#fff;border:2px dashed #e7c27a;color:#7a5a1e;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:700;margin:8px 0;text-align:left}
+/* Lời nhắn khi tặng */
+.gmsg{display:block;width:100%;margin-top:10px;padding:10px;border:2px solid #f0e6d8;border-radius:12px;font:700 15px Nunito,sans-serif;resize:none;color:var(--ink)}
+/* Chat */
+.chatbtn{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:54px;height:54px;border-radius:50%!important;padding:0;font-size:24px;background:#d93a44!important;color:#fff;border:0!important;box-shadow:0 4px 12px #0003!important}
+.chatbtn .dot{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#3dd13d;border:2px solid #fff}
+.chatbtn[hidden],.chatbtn .dot[hidden]{display:none}
+#chat{position:fixed;right:0;left:0;bottom:0;z-index:35;margin:0 auto;max-width:560px;height:min(72vh,560px);background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #0003;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+#chat[hidden]{display:none}
+#chat .ch{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:2px solid #f3ece2}
+#chat .cx{border:0!important;background:#f1f1f1;padding:4px 10px;border-radius:10px}
+#chat .cl{flex:1;overflow:auto;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+#chat .cm{max-width:82%;background:#f6f1ea;border-radius:14px;padding:6px 10px;align-self:flex-start;overflow-wrap:anywhere}
+#chat .cm.mine{align-self:flex-end;background:#ffe5e7}
+#chat .cm b{display:block;font-size:12px;color:#d93a44}#chat .cm.mine b{display:none}
+#chat .cm span{font-weight:700}#chat .cm small{display:block;font-size:10px;color:var(--mute);text-align:right}
+#chat .cf{display:flex;gap:8px;padding:8px 10px;border-top:2px solid #f3ece2}
+#chat .cf input{margin:0;flex:1}#chat .cf .main{width:auto;margin:0;padding:10px 16px}
 </style>
 </head>
 <body><div class="snow" id="snow" aria-hidden="true"></div><main>
@@ -856,7 +887,7 @@ const _show2=show;show=function(id){_show2(id);if(id==="home"){drawSocial();poll
 // Hộp thư
 let polling=false;
 async function poll(){if(!social()||polling||document.hidden)return;polling=true;
-  try{const d=await call({action:"inbox",name:me.name,pin:me.pin});me.chau=d.chau;me.giftLeft=d.giftLeft;pending=d.pending||[];
+  try{const d=await call({action:"inbox",name:me.name,pin:me.pin});me.chau=d.chau;me.giftLeft=d.giftLeft;chatBadge(d.chatLast);pending=d.pending||[];
     (d.notes||[]).forEach(n=>{
       if(n.type==="thach"){const p=pending.find(x=>x.id===n.tid);popup({kind:"duel",title:"⚔️ Có người thách bạn!",body:n.text+" Làm 10 câu, ai đúng nhiều hơn thắng, bằng nhau thì ai nhanh hơn.",buttons:p?[{t:"Nhận thách",f:()=>acceptDuel(p)},{t:"Để sau"}]:[{t:"OK"}]})}
       else if(n.type==="qua")popup({kind:"gift",title:"🎁 Quà Giáng Sinh!",body:n.text});
@@ -868,7 +899,8 @@ setInterval(poll,30000);
 // Nút thách / tặng trên bảng xếp hạng
 const _draw3=draw;draw=function(list){_draw3(list);if(!social())return;[...$("rows").children].forEach((li,k)=>{const r=list[k];if(!r||r.name===me.name)return;const n=li.querySelector(".n");if(!n)return;
   const acts=el("div","acts");const c=el("button","act","⚔️");c.title="Thách "+r.name;c.setAttribute("aria-label","Thách "+r.name);c.onclick=()=>askDuel(r.name);const g=el("button","act","🎁");g.title="Tặng châu cho "+r.name;g.setAttribute("aria-label","Tặng châu cho "+r.name);g.onclick=()=>askGift(r.name);acts.append(c,g);li.insertBefore(acts,li.querySelector("b"))})};
-function askGift(to){popup({kind:"gift",title:"🎁 Tặng châu",body:"Tặng 1 quả châu Giáng Sinh cho "+to+"? Bạn còn "+(me.giftLeft|0)+" châu để tặng. Cứ học 5 phút là có thêm 5 châu.",buttons:[{t:"Tặng luôn",f:async()=>{try{const d=await call({action:"gift",name:me.name,pin:me.pin,to});me.giftLeft=d.left;toast("Đã tặng "+to+" 1 quả châu! Còn "+d.left+" châu để tặng.");drawSocial();board(tab)}catch(e){toast(e.message)}}},{t:"Thôi"}]})}
+function askGift(to){const wrap=el("div");wrap.append(el("span",null,"Tặng 1 quả châu Giáng Sinh cho "+to+"? Bạn còn "+(me.giftLeft|0)+" châu để tặng."));const ta=el("textarea","gmsg");ta.maxLength=100;ta.rows=2;ta.placeholder="Lời nhắn (không bắt buộc), ví dụ: Cố lên nha!";wrap.appendChild(ta);
+  popup({kind:"gift",title:"🎁 Tặng châu",body:wrap,buttons:[{t:"Tặng luôn",f:async()=>{try{const d=await call({action:"gift",name:me.name,pin:me.pin,to,msg:ta.value.trim().slice(0,100)});me.giftLeft=d.left;toast("Đã tặng "+to+" 1 quả châu! Còn "+d.left+" châu để tặng.");drawSocial();board(tab)}catch(e){toast(e.message)}}},{t:"Thôi"}]});setTimeout(()=>ta.focus(),300)}
 function askDuel(to){popup({kind:"duel",title:"⚔️ Thách "+to,body:"Hai bạn cùng làm 10 câu giống nhau. Ai đúng nhiều hơn thắng, bằng nhau thì ai nhanh hơn. Bạn làm trước, "+to+" sẽ nhận được lời thách.",buttons:[{t:"Thách và làm ngay",f:async()=>{try{const d=await call({action:"challenge",name:me.name,pin:me.pin,to});startDuel({id:d.id,seed:d.seed,n:d.n,opp:to})}catch(e){toast(e.message)}}},{t:"Thôi"}]})}
 function acceptDuel(p){pending=pending.filter(x=>x.id!==p.id);startDuel({id:p.id,seed:p.seed,n:p.n,opp:p.from})}
 // Thi đấu: bộ câu giống nhau theo seed, không hỏi lại câu sai
@@ -904,6 +936,28 @@ const _pick4=pick;pick=function(btn){const was=done;_pick4(btn);if(!was)store(CK
   if(hero&&t){t.before(top);top.append(hero,t)}
   const act=el("div","acts-main");const all=h.querySelector('[data-mode=all]'),q=h.querySelector('[data-mode=quick]');$("board").before(act);act.append(all,q,solo);
   const more=el("div","more");$("social").after(more);more.append($("wrongBtn"),$("treeBtn"))})();
+
+// ===== Khung lưu ý =====
+(function(){const n=el("div","note","📖 Các câu hỏi được tổng hợp từ Kinh Thánh (bản Truyền Thống 1925), chỉ mang tính tham khảo để ôn tập, không phải đề thi chính thức.");
+  const h=$("home").querySelector(".head");if(h)h.after(n);const l=$("login").querySelector("h1");if(l)l.after(n.cloneNode(true))})();
+
+// ===== Trò chuyện =====
+const cb=el("button","chatbtn");cb.innerHTML='💬<i class="dot" hidden></i>';cb.setAttribute("aria-label","Mở trò chuyện");document.body.appendChild(cb);
+const cp=el("div");cp.id="chat";cp.hidden=true;cp.innerHTML='<div class="ch"><b>💬 Trò chuyện</b><button class="cx" aria-label="Đóng">✕</button></div><div class="cl" role="log" aria-live="polite"></div><form class="cf"><input maxlength="200" placeholder="Nhắn gì đó cho cả nhóm…" aria-label="Tin nhắn"><button class="main">Gửi</button></form>';document.body.appendChild(cp);
+let chatT=0,chatTimer=0,chatSeen=0;try{chatSeen=+localStorage.getItem("gs-chat-seen")||0}catch(e){}
+const cl=cp.querySelector(".cl"),ci=cp.querySelector("input");
+function chatBadge(last){cb.querySelector(".dot").hidden=!(last>chatSeen)||!cp.hidden}
+function addMsgs(ms){if(!ms||!ms.length)return;const atEnd=cl.scrollTop+cl.clientHeight>=cl.scrollHeight-30;
+  ms.forEach(m=>{if(m.t<=chatT)return;chatT=m.t;const row=el("div","cm"+(me&&m.n===me.name?" mine":""));const who=el("b",null,m.n);const tx=el("span",null,m.m);const tm=new Date(m.t);const ti=el("small",null,String(tm.getHours()).padStart(2,"0")+":"+String(tm.getMinutes()).padStart(2,"0"));row.append(who,tx,ti);cl.appendChild(row)});
+  if(atEnd||ms.length>5)cl.scrollTop=cl.scrollHeight;chatSeen=chatT;store("gs-chat-seen",String(chatT));chatBadge(0)}
+async function chatPull(){if(!API)return;try{const d=await call({action:"chat",since:chatT});addMsgs(d.msgs)}catch(e){}}
+function chatOpen(){if(!social()){toast("Đăng nhập để trò chuyện nha");return}cp.hidden=false;cb.hidden=true;if(!cl.children.length)cl.appendChild(el("p","mute","Đang tải…"));chatPull().then(()=>{const p=cl.querySelector("p.mute");if(p)p.remove();if(!cl.children.length)cl.appendChild(el("p","mute","Chưa có tin nhắn nào. Chào cả nhóm đi!"));cl.scrollTop=cl.scrollHeight});clearInterval(chatTimer);chatTimer=setInterval(()=>{if(!document.hidden)chatPull()},6000);setTimeout(()=>ci.focus(),200)}
+function chatClose(){cp.hidden=true;clearInterval(chatTimer);cb.hidden=!$("play").hidden}
+cb.onclick=chatOpen;cp.querySelector(".cx").onclick=chatClose;
+cp.querySelector(".cf").onsubmit=async e=>{e.preventDefault();const t=ci.value.trim();if(!t)return;ci.value="";const p=cl.querySelector("p.mute");if(p)p.remove();
+  try{const d=await call({action:"say",name:me.name,pin:me.pin,text:t,since:chatT});addMsgs(d.msgs)}catch(x){ci.value=t;toast(x.message)}};
+addEventListener("keydown",e=>{if(!cp.hidden&&e.key==="Escape")chatClose()},true);
+const _show3=show;show=function(id){_show3(id);if(id==="play"){cp.hidden=true;clearInterval(chatTimer)}cb.hidden=id==="play"||!cp.hidden};
 
 const MILE=new Set([5,10,15,20,25,30,40,50,60,75,100,130]);
 const _render=render;render=function(){$("play").classList.remove("ans");$("sheet").className="";$("cele").hidden=true;_render()};

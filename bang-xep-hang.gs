@@ -20,6 +20,7 @@ function doPost(e) {
       if (!j) { j = JSON.stringify({ ok: true, rows: top(d.mode), feed: feed() }); try { c.put(k, j, 10); } catch (x) {} }
       return ContentService.createTextOutput(j).setMimeType(ContentService.MimeType.JSON);
     }
+    if (d.action === 'chat') return out({ ok: true, msgs: chatList(d.since) });
     lock.waitLock(10000);
     const user = auth(d.name, d.pin, d.action === 'login', d.av);
     if (d.action === 'login') { if (NEW_USER) welcome(user, d.ref); return out({ ok: true, name: user }); }
@@ -27,7 +28,8 @@ function doPost(e) {
     if (d.action === 'challenge') return out(Object.assign({ ok: true }, challenge(user, d.to)));
     if (d.action === 'duel') return out(Object.assign({ ok: true }, duelResult(user, d)));
     if (d.action === 'decline') { decline(user, d.id); return out({ ok: true }); }
-    if (d.action === 'gift') return out(Object.assign({ ok: true }, gift(user, d.to)));
+    if (d.action === 'gift') return out(Object.assign({ ok: true }, gift(user, d.to, d.msg)));
+    if (d.action === 'say') { chatSay(user, d.text); return out({ ok: true, msgs: chatList(d.since) }); }
     if (d.action === 'submit') { submit(user, d); return out({ ok: true }); }
     if (d.action === 'time') { addTime(user, d.add, d.pts, d.off); return out({ ok: true }); }
     throw new Error('Yêu cầu không hợp lệ');
@@ -209,14 +211,17 @@ function welcome(name, ref) {
   }
 }
 
-function gift(user, to) {
+function clean(t, n) { return String(t || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
+
+function gift(user, to, msg) {
   to = String(to || '');
   if (to === user || !exists(to)) throw new Error('Không tặng được cho người này');
   const left = giftLeft(user);
   if (left <= 0) throw new Error('Bạn hết châu để tặng rồi. Cứ học 5 phút là có thêm 5 châu nha!');
   addGiven(user);
   addChau(to, 1);
-  notify(to, 'qua', user + ' vừa tặng bạn 1 quả châu! 🎁');
+  msg = clean(msg, 100);
+  notify(to, 'qua', user + ' vừa tặng bạn 1 quả châu! 🎁' + (msg ? ' Lời nhắn: “' + msg + '”' : ''));
   news('🎁 ' + user + ' tặng châu cho ' + to);
   return { left: left - 1 };
 }
@@ -289,7 +294,7 @@ function inbox(user) {
   const pending = duels().getDataRange().getValues().slice(1)
     .filter(r => r[2] === user && r[10] === 'cho' && r[8] === '' && now - Number(r[5]) < 3 * 86400000)
     .map(r => ({ id: r[0], from: r[1], seed: r[3], n: r[4] }));
-  return { notes: list, pending: pending, chau: chauMap()[user] || 0, giftLeft: Math.max(0, giftLeft(user)) };
+  return { notes: list, pending: pending, chau: chauMap()[user] || 0, giftLeft: Math.max(0, giftLeft(user)), chatLast: chatLast() };
 }
 
 function xoaTest() {
@@ -300,4 +305,40 @@ function xoaTest() {
       if (v[i].slice(0, 3).some(x => /em test|thu test/i.test(String(x)))) s.deleteRow(i + 1);
     }
   });
+}
+
+// ===== Trò chuyện trong game =====
+function chatSheet() { return sheet('tro_chuyen', ['luc', 'ten', 'noi_dung']); }
+
+function chatSay(user, text) {
+  text = clean(text, 200);
+  if (!text) throw new Error('Tin nhắn trống');
+  const c = CacheService.getScriptCache(), k = 'say:' + user;
+  if (c.get(k)) throw new Error('Gửi chậm lại xíu nha');
+  c.put(k, '1', 3);
+  const s = chatSheet();
+  s.appendRow([Date.now(), user, text]);
+  const extra = s.getLastRow() - 301;
+  if (extra > 0) s.deleteRows(2, extra);
+  c.remove('chat');
+}
+
+function chatAll() {
+  const c = CacheService.getScriptCache();
+  let j = c.get('chat');
+  if (!j) {
+    j = JSON.stringify(chatSheet().getDataRange().getValues().slice(1).slice(-60).map(r => ({ t: Number(r[0]), n: String(r[1]), m: String(r[2]) })));
+    try { c.put('chat', j, 5); } catch (x) {}
+  }
+  return JSON.parse(j);
+}
+
+function chatList(since) {
+  since = Number(since) || 0;
+  return chatAll().filter(m => m.t > since).slice(-60);
+}
+
+function chatLast() {
+  const a = chatAll();
+  return a.length ? a[a.length - 1].t : 0;
 }
