@@ -713,7 +713,7 @@ $("week").innerHTML=`<div><div class="d">${bauble(30)} ${n} ngày</div><div clas
 const MILE=new Set([5,10,15,20,25,30,40,50,60,75,100,130]);
 const _render=render;render=function(){$("play").classList.remove("ans");$("sheet").className="";$("cele").hidden=true;_render()};
 const _pick=pick;pick=function(btn){const was=done;_pick(btn);if(was)return;markDay();const ok=btn.x.ok;$("sheet").className=ok?"":"no";$("play").classList.add("ans");
-if(ok&&MILE.has(combo)){$("celeN").textContent=combo;$("celeS").textContent=combo>=20?"Đỉnh của chóp! Giữ lửa Giáng Sinh nha 🎄":"Đang vào guồng rồi đó!";setTimeout(()=>{$("cele").hidden=false},450)}};
+if(ok&&MILE.has(combo)){$("celeN").textContent=combo;$("celeS").textContent=combo>=20?"Đỉnh của chóp! Giữ lửa Giáng Sinh nha 🎄":"Đang vào guồng rồi đó!";const at=i;setTimeout(()=>{if(at===i&&!$("play").hidden)$("cele").hidden=false},450)}};
 const _show=show;show=function(id){_show(id);if(id==="home")drawWeek()};
 addEventListener("keydown",e=>{if(!$("cele").hidden&&(e.key===" "||e.key==="Enter")){e.preventDefault();e.stopImmediatePropagation();$("cele").hidden=true}},true);
 greet();me?home():login();
