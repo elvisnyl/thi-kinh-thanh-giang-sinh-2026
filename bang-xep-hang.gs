@@ -17,7 +17,7 @@ function doPost(e) {
     if (d.action === 'top') {
       const c = CacheService.getScriptCache(), k = 'top:' + d.mode;
       let j = c.get(k);
-      if (!j) { j = JSON.stringify({ ok: true, rows: top(d.mode), feed: feed() }); try { c.put(k, j, 10); } catch (x) {} }
+      if (!j) { j = JSON.stringify({ ok: true, rows: top(d.mode), feed: feed(), duels: duelList() }); try { c.put(k, j, 10); } catch (x) {} }
       return ContentService.createTextOutput(j).setMimeType(ContentService.MimeType.JSON);
     }
     if (d.action === 'chat') return out({ ok: true, msgs: chatList(d.since) });
@@ -228,6 +228,15 @@ function gift(user, to, msg) {
 
 function duels() {
   return sheet('thach', ['id', 'tu', 'den', 'seed', 'so_cau', 'luc', 'dung_tu', 'giay_tu', 'dung_den', 'giay_den', 'trang_thai']);
+}
+
+function duelList() {
+  const v = duels().getDataRange().getValues(), list = [];
+  for (let k = v.length - 1; k > 0 && list.length < 20; k--) {
+    const r = v[k];
+    if (r[6] !== '' && r[8] !== '') list.push({ a: String(r[1]), b: String(r[2]), n: Number(r[4]) || 10, sa: Number(r[6]), ta: Number(r[7]), sb: Number(r[8]), tb: Number(r[9]), t: Number(r[5]) });
+  }
+  return list;
 }
 
 function challenge(user, to) {

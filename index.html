@@ -282,7 +282,19 @@ body.has-ticker{padding-bottom:calc(78px + env(safe-area-inset-bottom))!importan
 .stats div{background:#fff8f0;border:2px solid #f0e6d8;border-radius:14px;padding:8px 10px}
 .stats b{font-size:22px;color:#d93a44}.stats small{display:block;color:var(--mute);font-weight:700;font-size:12px}
 .mebox .mychau{display:none}
-</style><style>html,body,button,input,textarea{touch-action:manipulation}input,textarea{font-size:16px!important}</style>
+</style><style>html,body,button,input,textarea{touch-action:manipulation}input,textarea{font-size:16px!important}</style><style>
+.duelbox{margin-top:16px;background:#fff;border:2px solid #e5e5e5;border-radius:18px;padding:12px}
+.duelbox h2{margin:0 0 8px;font-size:18px}
+.dc{border-top:1px solid #eee;padding:10px 0}.dc:first-child{border-top:0}
+.dr{display:flex;align-items:center;gap:6px}
+.ds{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.ds b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds small{font-size:11px;color:var(--mute)}
+.df svg{width:38px;height:38px;display:block}
+.ds.win b{color:#58a700}.ds.lose{opacity:.6}
+.dm{flex:none;text-align:center;min-width:76px}.dm strong{display:block;font-size:26px;font-weight:900;color:#1cb0f6}.dm small{font-size:11px;color:var(--mute)}
+.dw{text-align:center;font-size:12px;font-weight:700;color:#777;margin-top:4px}
+</style>
 </head>
 <body><div class="snow" id="snow" aria-hidden="true"></div><main>
 <div class="deco" aria-hidden="true"><i style="--c:#e0303e;--d:0.0s"></i><i style="--c:#f2b41c;--d:0.2s"></i><i style="--c:#1f9e5b;--d:0.4s"></i><i style="--c:#2f7fd6;--d:0.6s"></i><i style="--c:#e0303e;--d:0.8s"></i><i style="--c:#f2b41c;--d:1.0s"></i><i style="--c:#1f9e5b;--d:1.2s"></i><i style="--c:#2f7fd6;--d:1.4s"></i><i style="--c:#e0303e;--d:1.6s"></i><i style="--c:#f2b41c;--d:1.8s"></i><i style="--c:#1f9e5b;--d:2.0s"></i><i style="--c:#2f7fd6;--d:2.2s"></i></div>
@@ -1032,6 +1044,26 @@ $("who").hidden=true;drawProf();
 // Khóa zoom (iOS bỏ qua user-scalable nên chặn thêm cử chỉ)
 ["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+
+// ===== Khung kết quả thách đấu =====
+(function(){const b=$("board");if(!b)return;
+  const box=el("div","duelbox");box.id="duels";box.dataset.tab="bxh";box.hidden=true;
+  box.append(el("h2",null,"⚔️ Kết quả thách đấu"));const list=el("div","dl");box.appendChild(list);
+  b.after(box);
+  const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?"vừa xong":m<60?m+" phút trước":m<1440?Math.floor(m/60)+" giờ trước":Math.floor(m/1440)+" ngày trước"};
+  const tm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+  window.drawDuels=function(ds,rows){if(!ds)return;list.textContent="";box.hidden=false;
+    const av={};(rows||[]).forEach(r=>av[r.name]=r.av|0);
+    if(!ds.length){list.appendChild(el("p","mute","Chưa có trận nào xong. Bấm ⚔️ Thi đấu để thách bạn bè nha!"));return}
+    ds.forEach(d=>{const wa=d.sa!==d.sb?d.sa>d.sb:d.ta!==d.tb?d.ta<d.tb:null;
+      const row=el("div","dr");
+      const side=(n,s,t,w)=>{const c=el("div","ds"+(w===true?" win":w===false?" lose":""));const f=el("span","df");f.innerHTML=face(av[n]|0);c.append(f,el("b",null,n),el("small",null,tm(t)));return c};
+      const mid=el("div","dm");mid.append(el("strong",null,d.sa+" – "+d.sb),el("small",null,wa===null?"Hòa":"/"+d.n+" câu"));
+      row.append(side(d.a,d.sa,d.ta,wa===null?null:wa),mid,side(d.b,d.sb,d.tb,wa===null?null:!wa));
+      const w=el("div","dw",(wa===null?"🤝 Hòa":"🏆 "+(wa?d.a:d.b)+" thắng")+" · "+ago(d.t));
+      const wrap=el("div","dc");wrap.append(row,w);list.appendChild(wrap)})};
+  const c0=call;call=async function(q){const d=await c0(q);if(q&&q.action==="top"&&d&&d.duels)drawDuels(d.duels,d.rows);return d};
+})();
 
 const MILE=new Set([5,10,15,20,25,30,40,50,60,75,100,130]);
 const _render=render;render=function(){$("play").classList.remove("ans");$("sheet").className="";$("cele").hidden=true;_render()};
