@@ -50,7 +50,7 @@ button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--
 <style>
 label{display:block;margin-top:12px;font-weight:600}label[hidden]{display:none}
 input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-#avs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#avs button{padding:4px}#avs button[aria-pressed=true]{border-color:var(--berry);background:#fff4d6}#avs svg{width:100%;max-width:60px;display:block;margin:auto}
+#avs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#avs button{padding:4px}#avs button[aria-pressed=true]{border-color:var(--berry);background:#fff4d6}#avs svg{width:100%;max-width:60px;display:block;margin:auto}
 .pick{font-weight:600;margin:12px 0 6px}#rows svg{width:44px;height:44px;flex:none}
 #err{color:var(--berry);min-height:1.5em;margin:6px 0 0}
 .tabs{display:flex;gap:8px}.tabs button{flex:1}.tabs button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
@@ -66,7 +66,7 @@ input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:2
 <h1 style="text-align:center">Thi thử Kinh Thánh Giáng Sinh</h1>
 <form id="form">
 <label>Biệt danh<input id="nick" maxlength="20" autocomplete="username" required placeholder="VD: Bé Sao"></label>
-<label id="pinRow">Mã PIN 4 số<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password"></label>
+<label id="pinRow">Mật khẩu<input id="pin" type="password" minlength="4" maxlength="30" autocomplete="current-password" placeholder="Ít nhất 4 ký tự"></label>
 <p class="pick">Chọn mặt thú</p><div id="avs" role="group" aria-label="Chọn mặt thú"></div>
 <p class="mute" id="hint"></p>
 <p id="err" role="alert"></p>
@@ -83,7 +83,6 @@ input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:2
 <button class="main" data-mode="all">▶ Chơi trọn bộ</button>
 <button class="wide" data-mode="quick">⚡ Đua nhanh 30 câu</button>
 <div id="board"><h2>🏆 Bảng xếp hạng</h2>
-<div class="tabs"><button data-board="quick">Đua nhanh 30</button><button data-board="all">Trọn bộ</button></div>
 <p class="mute" id="boardNote"></p><ol id="rows"></ol></div>
 <button class="wide" data-mode="wrong" id="wrongBtn"></button>
 <button class="wide" id="treeBtn">Xem gia phổ tổng quát</button>
@@ -108,7 +107,7 @@ input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:2
 .opt{display:block;width:100%;text-align:left;margin-top:10px}.opt small{display:block;margin-top:4px;color:var(--mute)}.opt small.long{color:var(--ink);font-size:15px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.opt.ok{background:var(--ok);border-color:var(--pine);border-width:2px}.opt.no{background:var(--no);border-color:var(--berry);border-width:2px}.opt:disabled{cursor:default;opacity:1}#verdict{font-weight:600;margin:14px 0 0}</style>
 <section id="play" hidden>
 <div class="top"><button id="quit">← Thoát</button><span class="mute" id="count"></span><button id="snd"></button></div>
-<div class="hud"><div><b id="pts">0</b>Điểm</div><div class="fire"><b id="combo">x0</b>Streak</div><div><b id="got">0</b>Quà đã mở</div></div>
+<div class="hud"><div><b id="pts">0</b>Điểm</div><div class="fire"><b id="combo">0</b>Streak</div><div><b id="got">0</b>Quà đã mở</div></div>
 <div class="bar"><i id="bar"></i></div>
 <div class="mute" id="tag"></div><h2 id="q"></h2><div id="opts"></div>
 <p id="verdict" role="status"></p><p class="mute">Bàn phím: bấm 1–4 để chọn, Space qua câu mới.</p><button class="main" id="next" hidden>Câu tiếp theo</button>
@@ -454,6 +453,35 @@ const E2=[
 "Sau sự hạ mình, Đức Chúa Trời đem Ngài lên rất cao."
 ];
 const MORE=new Map(Q.map((q,k)=>[q[1],E[k]+" "+E2[k]]));
+// Điền chỗ trống câu Kinh Thánh (bản 1925)
+[
+["Lu-ca 2:7: “Người sanh con trai đầu lòng, lấy khăn bọc con mình, đặt nằm trong ____, vì nhà quán không có đủ chỗ ở.”","máng cỏ|Đúng chữ trong Lu-ca 2:7.","chuồng chiên|Lu-ca không nói chuồng chiên.","nôi tre|Không có trong câu này.","góc nhà quán|Nhà quán không còn chỗ.","Máng cỏ là máng đựng thức ăn cho súc vật, cũng là dấu thiên sứ báo cho kẻ chăn chiên."],
+["Lu-ca 2:7: “…đặt nằm trong máng cỏ, vì ____ không có đủ chỗ ở.”","nhà quán|Đúng chữ bản 1925.","nhà hội|Nhà hội là nơi nhóm lại, không phải chỗ trọ.","đền thờ|Đền thờ ở Giê-ru-sa-lem.","nhà bà con|Câu này không nhắc bà con.","Kinh Thánh chỉ nói nhà quán thiếu chỗ, không tả ai đuổi khách."],
+["Lu-ca 2:10: “Đừng sợ chi; vì nầy, ta báo cho các ngươi một tin lành, sẽ là một sự vui mừng lớn cho ____”","muôn dân|Tin lành cho mọi người.","dân Y-sơ-ra-ên|Câu này nói rộng hơn.","kẻ chăn chiên|Họ là người nghe, nhưng niềm vui cho muôn dân.","thành Đa-vít|Thành Đa-vít ở câu 11.","Thiên sứ nói với kẻ chăn chiên, nhưng niềm vui ấy dành cho muôn dân."],
+["Lu-ca 2:11: “ấy là hôm nay tại ____ đã sanh cho các ngươi một Đấng Cứu thế, là Christ, là Chúa.”","thành Đa-vít|Tức Bết-lê-hem.","thành Giê-ru-sa-lem|Đó là thủ đô, không phải nơi Chúa sanh.","thành Na-xa-rét|Nơi Ma-ri ở, không phải nơi sanh.","thành Hếp-rôn|Không phải câu này.","Thành Đa-vít ở đây là Bết-lê-hem, quê của vua Đa-vít."],
+["Lu-ca 2:11: “…đã sanh cho các ngươi một Đấng Cứu thế, là ____, là Chúa.”","Christ|Đúng thứ tự: Cứu thế, Christ, Chúa.","Vua|Không có trong câu này.","Em-ma-nu-ên|Tên này ở Ma-thi-ơ 1:23.","Con Đức Chúa Trời|Không có trong câu này.","Ba danh trong một câu: Đấng Cứu thế, Christ, Chúa."],
+["Lu-ca 2:14: “Sáng danh Chúa trên các từng trời rất cao, Bình an dưới đất, ____ cho loài người!”","ân trạch|Đúng chữ bản 1925.","phước hạnh|Không phải chữ của bản 1925.","vui mừng|Chữ này ở câu 10.","sự sống|Không phải câu này.","Đây là lời muôn vàn thiên binh ngợi khen Đức Chúa Trời."],
+["Lu-ca 2:14: “Sáng danh Chúa trên ____, Bình an dưới đất, ân trạch cho loài người!”","các từng trời rất cao|Đúng chữ bản 1925.","các nơi rất cao|Gần đúng nhưng bản 1925 viết “các từng trời”.","khắp muôn nước|Không phải câu này.","đền thờ thánh|Không phải câu này.","Nhớ ba nhịp: từng trời rất cao, dưới đất, loài người."],
+["Ma-thi-ơ 1:21: “Người sẽ sanh một trai, ngươi khá đặt tên là Jêsus, vì chính con trai ấy sẽ ____”","cứu dân mình ra khỏi tội|Lý do của tên Jêsus.","làm vua đời đời|Không phải lời trong câu này.","dọn đường cho Chúa|Đó là việc của Giăng.","được gọi là Đấng Lạ lùng|Danh xưng này ở Ê-sai 9.","Thiên sứ nói với Giô-sép trong chiêm bao. Tên Jêsus gắn với việc cứu dân khỏi tội."],
+["Ma-thi-ơ 1:21: “Người sẽ sanh một trai, ngươi khá đặt tên là ____”","Jêsus|Thiên sứ dặn Giô-sép.","Em-ma-nu-ên|Tên trong lời tiên tri, câu 23.","Giăng|Tên con Xa-cha-ri.","Đa-vít|Tổ phụ, không phải tên này.","Câu này thiên sứ nói với Giô-sép; Lu-ca 1:31 là lời nói với Ma-ri."],
+["Ma-thi-ơ 1:23: “Rồi người ta sẽ đặt tên con trai đó là Em-ma-nu-ên; nghĩa là: ____”","Đức Chúa Trời ở cùng chúng ta|Đúng nghĩa câu 23.","Đức Giê-hô-va cứu|Đó là nghĩa của tên Jêsus.","Đấng được xức dầu|Đó là nghĩa chữ Christ.","Chúa Bình an|Danh xưng ở Ê-sai 9.","Ma-thi-ơ trích lời Ê-sai 7:14 và tự giải nghĩa tên Em-ma-nu-ên."],
+["Ma-thi-ơ 1:23: “Nầy, một ____ sẽ chịu thai, và sanh một con trai”","gái đồng trinh|Đúng chữ bản 1925.","người nữ son sẻ|Đó là Ê-li-sa-bét.","con gái Si-ôn|Không phải câu này.","người đàn bà già|Không phải câu này.","Đây là lời tiên tri Ê-sai được ứng nghiệm nơi Ma-ri."],
+["Lu-ca 1:31: “Nầy, ngươi sẽ chịu thai và sanh một con trai mà đặt tên là ____”","Jêsus|Gáp-ri-ên nói với Ma-ri.","Giăng|Tên con Xa-cha-ri.","Em-ma-nu-ên|Tên trong Ma-thi-ơ 1:23.","Xa-cha-ri|Tên cha Giăng.","Cả Ma-ri lẫn Giô-sép đều được dặn cùng một tên Jêsus."],
+["Lu-ca 1:37: “Bởi vì không việc chi Đức Chúa Trời ____”","chẳng làm được|Đúng chữ bản 1925.","chẳng biết đến|Không phải câu này.","chẳng thấy|Không phải câu này.","chẳng phán ra|Không phải câu này.","Thiên sứ nói câu này sau khi kể chuyện Ê-li-sa-bét già mà có thai."],
+["Lu-ca 1:38: “Ma-ri thưa rằng: Tôi đây là ____ Chúa; xin sự ấy xảy ra cho tôi như lời người truyền!”","tôi tớ|Đúng chữ bản 1925.","con gái|Không phải chữ trong câu.","dân sự|Không phải chữ trong câu.","người nữ|Không phải chữ trong câu.","Câu trả lời vâng phục của Ma-ri, khác với Xa-cha-ri đòi dấu."],
+["Lu-ca 1:38: “Tôi đây là tôi tớ Chúa; xin sự ấy xảy ra cho tôi ____!”","như lời người truyền|Đúng chữ bản 1925.","theo ý tôi muốn|Ngược với ý câu này.","trong ngày ấy|Không phải câu này.","cách bình an|Không phải câu này.","Sau câu này, thiên sứ lìa khỏi Ma-ri."],
+["Lu-ca 1:46-47: “Linh hồn tôi ngợi khen Chúa, Tâm thần tôi mừng rỡ trong Đức Chúa Trời, là ____ tôi”","Cứu Chúa|Đúng chữ bản 1925.","Cha|Không phải chữ trong câu.","Vua|Không phải chữ trong câu.","Đấng Chăn|Không phải chữ trong câu.","Đây là mở đầu bài ca của Ma-ri khi thăm Ê-li-sa-bét."],
+["Giăng 1:14: “Ngôi Lời đã trở nên ____, ở giữa chúng ta, đầy ơn và lẽ thật”","xác thịt|Chúa thành người thật.","ánh sáng|Chữ này ở các câu trước.","con trẻ|Không phải chữ trong câu.","sự sống|Chữ này ở câu 4.","Câu này nói về sự nhập thể: Đức Chúa Trời trở nên người."],
+["Giăng 1:14: “Ngôi Lời đã trở nên xác thịt, ở giữa chúng ta, đầy ____”","ơn và lẽ thật|Đúng chữ bản 1925.","quyền và vinh hiển|Không phải câu này.","sự sáng và sự sống|Không phải câu này.","bình an và vui mừng|Không phải câu này.","Nhớ cặp “ơn và lẽ thật”."],
+["Giăng 1:1: “Ban đầu có Ngôi Lời, Ngôi Lời ở cùng Đức Chúa Trời, và Ngôi Lời ____”","là Đức Chúa Trời|Đúng chữ bản 1925.","là sự sáng|Không phải câu này.","là Con một|Không phải câu này.","là sự sống|Không phải câu này.","Giăng mở đầu sách không bằng máng cỏ mà bằng Ngôi Lời có từ ban đầu."],
+["Ga-la-ti 4:4: “Nhưng khi ____ đã được trọn, Đức Chúa Trời bèn sai Con Ngài bởi một người nữ sanh ra”","kỳ hạn|Đúng chữ bản 1925.","lời hứa|Không phải chữ trong câu.","luật pháp|Chữ này ở cuối câu.","ngày lễ|Không phải câu này.","Chúa đến đúng thời điểm Đức Chúa Trời định."],
+["Ga-la-ti 4:4-5: “…sanh ra dưới luật pháp, để chuộc những kẻ ở dưới luật pháp, và cho chúng ta được ____”","làm con nuôi Ngài|Đúng chữ bản 1925.","làm dân thánh|Không phải câu này.","sự sống đời đời|Chữ này ở Giăng 3:16.","bình an|Không phải câu này.","Con Đức Chúa Trời đến để chúng ta được làm con."],
+["Ê-sai 9:1 (bản 1925): “Dân đi trong nơi tối tăm đã thấy ____”","sự sáng lớn|Đúng chữ bản 1925.","ngôi sao lạ|Ngôi sao ở Ma-thi-ơ 2.","đạo binh trên trời|Lu-ca 2:13.","Đấng Cứu thế|Không phải chữ trong câu.","Bản 1925 đánh số câu này là 9:1, nhiều bản khác là 9:2."],
+["Ê-sai 9:5 (bản 1925): “Vì có một con trẻ sanh cho chúng ta, tức là một con trai ban cho chúng ta; ____ sẽ nấy trên vai Ngài.”","quyền cai trị|Đúng chữ bản 1925.","ách nặng|Không phải câu này.","sự bình an|Không phải chữ trong chỗ này.","phước lành|Không phải câu này.","Câu này tiếp theo là bốn danh xưng của Ngài. Nhiều bản khác đánh số 9:6."],
+["Mi-chê 5:1 (bản 1925): “Hỡi ____ Ép-ra-ta, ngươi ở trong hàng ngàn Giu-đa là nhỏ lắm”","Bết-lê-hem|Nơi Chúa sanh.","Na-xa-rét|Nơi Chúa lớn lên.","Giê-ru-sa-lem|Thủ đô, không phải câu này.","Ga-li-lê|Một miền, không phải thành.","Bản 1925 đánh số 5:1, nhiều bản khác là 5:2. Các thầy thông giáo trích câu này cho Hê-rốt."],
+["Giăng 3:16: “Vì Đức Chúa Trời yêu thương thế gian, đến nỗi đã ban ____ của Ngài”","Con một|Đúng chữ bản 1925.","lời hứa|Không phải chữ trong câu.","luật pháp|Không phải chữ trong câu.","thiên sứ|Không phải chữ trong câu.","Câu này nói lý do sâu xa của Giáng Sinh: tình yêu của Đức Chúa Trời."]
+].forEach(r=>{Q.push(["Điền câu Kinh Thánh",...r.slice(0,5)]);MORE.set(r[0],r[5])});
+
 
 for(let k=0;k<45;k++){const f=document.createElement("i"),z=2+Math.random()*5;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*17}s`;document.getElementById("snow").appendChild(f)}
 
@@ -467,37 +495,37 @@ let pts=0,combo=0,got=0,best=0,mute=false,ac;
 try{best=+localStorage.getItem("gs-quiz-best")||0;mute=localStorage.getItem("gs-quiz-mute")==="1"}catch(e){}
 const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function tone(list){if(mute)return;try{ac=ac||new AudioContext();ac.resume();list.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*.09;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.23)})}catch(e){}}
-function hud(){$("pts").textContent=pts;$("combo").textContent="x"+combo;$("got").textContent=got;$("snd").textContent=mute?"🔇":"🔊";$("snd").setAttribute("aria-label",mute?"Bật âm thanh":"Tắt âm thanh")}
+function hud(){$("pts").textContent=pts;$("combo").innerHTML=bauble(18)+" "+combo;$("got").textContent=got;$("snd").textContent=mute?"🔇":"🔊";$("snd").setAttribute("aria-label",mute?"Bật âm thanh":"Tắt âm thanh")}
 function fx(el,ok){if(!ok){combo=0;tone([220,160]);hud();return}
-combo++;got++;streak=Math.max(streak,combo);const add=100+Math.min(combo-1,10)*20;pts+=add;hud();tone(combo>=5?[659,784,988,1319]:[659,988]);
+combo++;got++;streak=Math.max(streak,combo);report();const add=100+Math.min(combo-1,10)*20;pts+=add;hud();tone(combo>=5?[659,784,988,1319]:[659,988]);
 const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+20;
-const t=document.createElement("div");t.className="fx";t.textContent="+"+add+(combo>=3?" 🔥":"");t.style.cssText=`left:${x-30}px;top:${y}px`;document.body.appendChild(t);setTimeout(()=>t.remove(),900);
+const t=document.createElement("div");t.className="fx";t.textContent="+"+add+(combo>=3?" ✨":"");t.style.cssText=`left:${x-30}px;top:${y}px`;document.body.appendChild(t);setTimeout(()=>t.remove(),900);
 for(let k=0;k<18;k++){const p=document.createElement("div");p.className="spark";p.style.cssText=`left:${x}px;top:${y}px;background:${["#e0303e","#f2b41c","#1f9e5b","#2f7fd6"][k%4]};--x:${Math.random()*240-120}px;--y:${Math.random()*200-120}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),700)}}
 
 function show(id){["home","play","end","tree","login"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
 function home(){const n=Q.filter(q=>wrong.has(q[1])).length;$("wrongBtn").textContent=n?`Ôn ${n} câu từng sai`:"Chưa có câu sai nào để ôn";$("wrongBtn").disabled=!n;$("best").textContent=best?"🏆 Kỷ lục: "+best+" điểm":"";show("home");board(tab)}
-function start(list,m){if(!list.length)return;mode=m||"";began=Date.now();$("sent").textContent="";queue=shuffle(list);total=queue.length;i=0;first=0;missed=[];seen=new Set();pts=0;combo=0;got=0;streak=0;hud();show("play");render()}
+function start(list,m){if(!list.length)return;mode=m||"";began=Date.now();$("sent").textContent="";queue=shuffle(list);total=queue.length;i=0;first=0;missed=[];seen=new Set();pts=0;combo=0;got=0;streak=0;t0=Date.now();hud();show("play");render()}
 function render(){const q=queue[i];done=false;$("count").textContent=`Câu ${i+1}/${queue.length}`;$("bar").style.width=(i/queue.length*100)+"%";
 $("tag").textContent=q[0]+(seen.has(q[1])?" · hỏi lại nè":"");$("q").textContent=q[1];$("verdict").textContent="";$("next").hidden=true;
 const o=$("opts");o.textContent="";shuffle(q.slice(2).map((s,k)=>{const[a,n]=s.split("|");return{a,n,ok:k===0}})).forEach((x,k)=>{const b=document.createElement("button");b.className="opt";b.x=x;b.textContent=(k+1)+". "+x.a;b.onclick=()=>pick(b);o.appendChild(b)})}
-function pick(btn){if(done)return;done=true;const q=queue[i],ok=btn.x.ok;
+function pick(btn){if(done)return;flush();done=true;const q=queue[i],ok=btn.x.ok;
 [...$("opts").children].forEach(b=>{b.disabled=true;if(b.x.ok)b.classList.add("ok");else if(b===btn)b.classList.add("no");const s=document.createElement("small");s.textContent=b.x.n;b.appendChild(s)});
 if(!seen.has(q[1])){seen.add(q[1]);if(ok){first++;wrong.delete(q[1])}else{wrong.add(q[1]);missed.push(q)}save()}
 if(!ok)queue.splice(Math.min(queue.length,i+4+(Math.random()*3|0)),0,q);
 fx(btn,ok);
-$("verdict").textContent=ok?(combo>=5?"Quá đỉnh! Combo x"+combo:"Đúng rồi! 🎁"):"Chưa đúng. Đọc đáp án xanh một lần, lát nữa hỏi lại.";
+$("verdict").textContent=ok?(combo>=5?"Quá đỉnh! Streak "+combo:"Đúng rồi! 🎁"):"Chưa đúng. Đọc đáp án xanh một lần, lát nữa hỏi lại.";
 $("count").textContent=`Câu ${i+1}/${queue.length}`;{const c=[...$("opts").children].find(b=>b.x.ok),m=document.createElement("small");m.className="long";m.textContent=MORE.get(q[1]);c.appendChild(m)}
 $("next").textContent=i+1<queue.length?"Câu tiếp theo":"Xem kết quả";$("next").hidden=false}
 function finish(){show("end");const p=Math.round(first/total*100);$("score").textContent=`${first}/${total}`;
 $("msg").textContent=`Đúng ngay lần đầu ${p}%. `+(p>=90?"Thuộc làu rồi đó!":p>=70?"Khá lắm, cày thêm mấy câu sai là ngon.":"Làm thêm vài lượt là vào đầu thôi.");
 const n=p>=90?3:p>=70?2:p>=40?1:0;$("stars").textContent="★".repeat(n)+"☆".repeat(3-n);$("rank").textContent=["Tân binh máng cỏ","Người chăn chiên","Nhà thông thái","Bậc thầy Giáng Sinh"][n];
-if(pts>best){best=pts;store("gs-quiz-best",best)}$("msg").textContent+=` Điểm: ${pts} · Kỷ lục: ${best}.`;tone([523,659,784,1047]);$("msg").textContent+=" Streak dài nhất: "+streak+" 🔥";report();
+if(pts>best){best=pts;store("gs-quiz-best",best)}$("msg").textContent+=` Điểm: ${pts} · Kỷ lục: ${best}.`;tone([523,659,784,1047]);$("msg").textContent+=" Streak dài nhất: "+streak+".";report(true);t0=0;flush(true);
 $("again").hidden=!missed.length;const r=$("review");r.textContent="";if(missed.length){const h=document.createElement("h2");h.textContent="Mấy câu vấp";r.appendChild(h)}
 missed.forEach(q=>{const d=document.createElement("div");d.className="rv";const[a,n]=q[2].split("|");[q[1],"→ "+a,n].forEach((t,k)=>{const e=document.createElement(k===1?"b":"div");e.textContent=k===2?t+" "+MORE.get(q[1]):t;if(k===2)e.className="mute";d.appendChild(e)});r.appendChild(d)})}
 $("treeBtn").onclick=()=>show("tree");$("treeBack").onclick=home;
 $("snd").onclick=()=>{mute=!mute;store("gs-quiz-mute",mute?"1":"0");hud()};
 $("next").onclick=()=>{i++;i<queue.length?render():finish()};
-$("quit").onclick=$("back").onclick=home;$("again").onclick=()=>start(missed);
+$("quit").onclick=()=>{tick();t0=0;flush(true);home()};$("back").onclick=home;addEventListener("visibilitychange",()=>{if(document.hidden){tick();flush(true)}else if(!$("play").hidden)t0=Date.now()});$("again").onclick=()=>start(missed);
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{const m=b.dataset.mode;start(m==="all"?Q:m==="quick"?shuffle(Q).slice(0,30):Q.filter(q=>wrong.has(q[1])),m)});
 [...new Set(Q.map(q=>q[0]))].forEach(t=>{const b=document.createElement("button");const l=Q.filter(q=>q[0]===t);b.textContent=`${t} (${l.length})`;b.onclick=()=>start(l);$("topics").appendChild(b)});
 addEventListener("keydown",e=>{if($("play").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -519,7 +547,23 @@ const ZOO=[
 ["Thỏ",E_(17,17,6,17,"#d9cfc6",-18)+E_(17,17,2.5,12,"#f3a9b5",-18)+E_(50,19,6,17,"#d9cfc6",35)+E_(32,40,20,20,"#eee6df")+eyes+E_(20,45,4,2.5,"#f3a9b5")+E_(44,45,4,2.5,"#f3a9b5")+E_(32,45,3,2.5,"#d9647a")+P_("M29 49h6v6h-6z","#fff")],
 ["Chiên con",[[13,30],[11,42],[19,54],[32,58],[45,54],[53,42],[51,30],[32,23]].map(c=>E_(c[0],c[1],9,9,"#fff")).join("")+E_(10,38,8,4,"#e9c3ac",25)+E_(54,38,8,4,"#e9c3ac",-25)+E_(32,40,17,17,"#f1d2bd")+eyes+E_(32,46,3.5,2.5,"#8a5a4a")],
 ["Lừa con",E_(12,20,5,15,"#8d8f96",-35)+E_(52,20,5,15,"#8d8f96",35)+E_(32,38,20,21,"#9ea0a8")+E_(32,50,15,11,"#e3e0da")+eyes+E_(26,50,2,3,"#555")+E_(38,50,2,3,"#555")],
-["Mèo",P_("M10 40V10l21 15zM54 40V10L33 25z","#f2b35a")+E_(32,40,22,20,"#f2b35a")+E_(32,48,11,8,"#fff3df")+eyes+P_("M28 44h8l-4 4z","#d9647a")+'<path d="M6 43l13 3M6 52l13-3M58 43l-13 3M58 52l-13-3" stroke="#7a5326" stroke-width="1.5"/>']];
+["Mèo",P_("M10 40V10l21 15zM54 40V10L33 25z","#f2b35a")+E_(32,40,22,20,"#f2b35a")+E_(32,48,11,8,"#fff3df")+eyes+P_("M28 44h8l-4 4z","#d9647a")+'<path d="M6 43l13 3M6 52l13-3M58 43l-13 3M58 52l-13-3" stroke="#7a5326" stroke-width="1.5"/>'],
+["Gấu nâu",E_(14,24,8,8,"#7a4a2a")+E_(50,24,8,8,"#7a4a2a")+E_(32,39,21,20,"#9b6236")+E_(32,47,10,8,"#d9b48a")+eyes+E_(32,44,4,3,"#222")],
+["Gấu trúc",E_(14,24,8,8,"#222")+E_(50,24,8,8,"#222")+E_(32,39,21,20,"#fff")+E_(24,37,6,7,"#222",-20)+E_(40,37,6,7,"#222",20)+E_(24,37,2,2.5,"#fff")+E_(40,37,2,2.5,"#fff")+E_(32,46,4,3,"#222")],
+["Cún con",E_(12,38,6,13,"#8a5a32",15)+E_(52,38,6,13,"#8a5a32",-15)+E_(32,39,19,20,"#d9a066")+E_(32,48,9,7,"#f3dcc0")+eyes+E_(32,45,4,3,"#222")+E_(32,53,3,3,"#e0607a")],
+["Heo con",P_("M12 24l4-12 10 8zM52 24l-4-12-10 8z","#ee8fa3")+E_(32,40,21,19,"#f6b6c2")+E_(32,47,8,6,"#ee8fa3")+E_(29,47,1.5,2,"#a8485e")+E_(35,47,1.5,2,"#a8485e")+eyes],
+["Bò con",P_("M15 24l-7-12 11 8zM49 24l7-12-11 8z","#e8d9b0")+E_(10,34,7,4,"#fff",-20)+E_(54,34,7,4,"#fff",20)+E_(32,39,19,21,"#fff")+E_(21,32,6,5,"#3a3a3a")+E_(44,48,4,4,"#3a3a3a")+E_(32,51,12,8,"#f2b3b8")+E_(28,51,1.5,2,"#9a4a55")+E_(36,51,1.5,2,"#9a4a55")+eyes],
+["Lạc đà",E_(14,26,4,6,"#c69a5e",-20)+E_(50,26,4,6,"#c69a5e",20)+E_(32,40,18,21,"#d9ae6e")+E_(32,51,11,8,"#e8c995")+eyes+'<path d="M28 54q4 3 8 0" stroke="#7a5326" stroke-width="1.5" fill="none"/>'],
+["Cú mèo",P_("M11 30l2-12 9 9zM53 30l-2-12-9 9z","#6b4f35")+E_(32,40,22,21,"#8a6a4a")+E_(24,38,8,8,"#f2e2c4")+E_(40,38,8,8,"#f2e2c4")+E_(24,38,4,4,"#222")+E_(40,38,4,4,"#222")+E_(25,37,1.2,1.2,"#fff")+E_(41,37,1.2,1.2,"#fff")+P_("M29 45h6l-3 6z","#f29b1c")],
+["Sóc",P_("M12 26l3-12 9 8zM52 26l-3-12-9 8z","#a85a2a")+E_(32,40,19,19,"#c2703a")+E_(22,46,5,4,"#f0c9a0")+E_(42,46,5,4,"#f0c9a0")+eyes+E_(32,45,3,2.5,"#4a2a1a")+P_("M30 48h4v4h-4z","#fff")],
+["Chuột",E_(12,28,9,9,"#b8b8c0")+E_(52,28,9,9,"#b8b8c0")+E_(12,28,5,5,"#f3a9b5")+E_(52,28,5,5,"#f3a9b5")+E_(32,41,18,18,"#c9c9d1")+eyes+E_(32,47,3,2.5,"#e07a90")+'<path d="M8 46l14 1M8 52l14-2M56 46l-14 1M56 52l-14-2" stroke="#777" stroke-width="1.2"/>'],
+["Gà con",E_(32,41,20,20,"#ffd84a")+eyes+P_("M28 43h8l-4 5z","#f29b1c")+E_(20,46,3.5,2.5,"#f5a0a8")+E_(44,46,3.5,2.5,"#f5a0a8")],
+["Hổ con",E_(14,24,7,7,"#f08a2c")+E_(50,24,7,7,"#f08a2c")+E_(32,40,22,20,"#f08a2c")+'<path d="M12 36h7M12 42h6M52 36h-7M52 42h-6M32 26v5" stroke="#3a2a1a" stroke-width="2.5" stroke-linecap="round"/>'+E_(32,48,11,8,"#fff3df")+eyes+E_(32,45,3.5,2.5,"#3a2a1a")],
+["Khỉ",E_(11,40,7,7,"#8a5a3a")+E_(53,40,7,7,"#8a5a3a")+E_(11,40,4,4,"#f0d0a8")+E_(53,40,4,4,"#f0d0a8")+E_(32,38,19,20,"#8a5a3a")+E_(26,37,7,7,"#f0d0a8")+E_(38,37,7,7,"#f0d0a8")+E_(32,47,12,9,"#f0d0a8")+eyes+E_(30,46,1.2,1.2,"#5a3a2a")+E_(34,46,1.2,1.2,"#5a3a2a")],
+["Ếch",E_(16,31,8,8,"#5cb85c")+E_(48,31,8,8,"#5cb85c")+E_(32,44,22,15,"#5cb85c")+E_(16,31,4,4.5,"#fff")+E_(48,31,4,4.5,"#fff")+E_(16,32,2.2,2.6,"#222")+E_(48,32,2.2,2.6,"#222")+'<path d="M22 47q10 8 20 0" stroke="#2e6b2e" stroke-width="2" fill="none" stroke-linecap="round"/>'+E_(18,45,3,2,"#f5a0a8")+E_(46,45,3,2,"#f5a0a8")],
+["Dê con",P_("M20 24q-10-6-8-16 4 8 12 12zM44 24q10-6 8-16-4 8-12 12z","#b9a78a")+E_(11,36,8,4,"#eee",15)+E_(53,36,8,4,"#eee",-15)+E_(32,40,16,20,"#f4f1ea")+eyes+E_(32,50,3,2,"#9a8a7a")+P_("M28 58l4 6 4-6z","#e0dcd2")],
+["Hải cẩu",E_(32,40,21,20,"#9aa8b4")+E_(32,48,10,7,"#c9d3db")+eyes+E_(32,45,3.5,2.5,"#333")+'<path d="M10 47l13 1M10 53l13-2M54 47l-13 1M54 53l-13-2" stroke="#556" stroke-width="1.2"/>'],
+["Voi con",E_(11,40,10,13,"#9ea6b0")+E_(53,40,10,13,"#9ea6b0")+E_(32,38,18,19,"#b1b9c3")+eyes+'<path d="M32 44q0 10-4 14" stroke="#b1b9c3" stroke-width="7" fill="none" stroke-linecap="round"/>'+E_(22,45,3,2,"#f5a0a8")+E_(42,45,3,2,"#f5a0a8")]];
 const face=k=>{const z=ZOO[k]||ZOO[0];return`<svg viewBox="0 0 64 64" role="img" aria-label="${z[0]}">${z[1]}${hat}</svg>`};
 let av=0;
 function choose(k){av=k;[...$("avs").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===k))}
@@ -527,7 +571,7 @@ ZOO.forEach((z,k)=>{const b=document.createElement("button");b.type="button";b.t
 
 // Đăng nhập + bảng xếp hạng. Dán link Apps Script (kết thúc bằng /exec) vào API để cả nhóm dùng chung.
 const API="https://script.google.com/macros/s/AKfycbwbali5nF-MbdzNms3IsGpxXI--9KJANJCM709B9nnwjxu8QgPIQnIg4Ok9XRBPzA/exec";
-let mode="",began=0,me=null,tab="quick",streak=0;
+let mode="",began=0,me=null,tab="streak",streak=0,busy=false,again=false;
 try{me=JSON.parse(localStorage.getItem("gs-quiz-me")||"null")}catch(e){}
 if(me&&API&&!me.pin)me=null;
 async function call(body){const r=await fetch(API,{method:"POST",body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});const d=await r.json();if(!d.ok)throw new Error(d.error||"Lỗi máy chủ");return d}
@@ -536,26 +580,40 @@ const better=(a,b)=>!b||a.score>b.score||(a.score===b.score&&(a.first>b.first||(
 function greet(){$("who").textContent=me?"Chào "+me.name+" 👋 (bấm để đổi người chơi)":""}
 $("who").style.cursor="pointer";$("who").onclick=()=>{me=null;try{localStorage.removeItem("gs-quiz-me")}catch(e){}login()};
 function login(){$("pinRow").hidden=!API;$("pin").required=!!API;$("err").textContent="";$("nick").value="";$("pin").value="";choose(Math.random()*ZOO.length|0);
-$("hint").textContent=API?"Lần đầu: tự đặt PIN. Lần sau nhập đúng PIN đó. Đừng dùng PIN ngân hàng hay điện thoại.":"Điểm đang lưu trên máy này.";show("login")}
+$("hint").textContent=API?"Lần đầu: tự đặt mật khẩu. Lần sau nhập đúng mật khẩu đó. Đừng dùng lại mật khẩu email hay ngân hàng.":"Điểm đang lưu trên máy này.";show("login")}
 $("form").onsubmit=async e=>{e.preventDefault();const name=$("nick").value.normalize("NFC").trim().replace(/\s+/g," "),pin=$("pin").value;
 if(!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,19}$/u.test(name)){$("err").textContent="Biệt danh 2–20 ký tự, chỉ gồm chữ, số, dấu cách.";return}
+if(API&&(pin.length<4||pin.length>30)){$("err").textContent="Mật khẩu từ 4 đến 30 ký tự.";return}
 $("go").disabled=true;$("err").textContent="";
 try{const u=API?{name:(await call({action:"login",name,pin})).name,pin,av}:{name,av};me=u;store("gs-quiz-me",JSON.stringify(me));greet();home()}
 catch(x){$("err").textContent=x.name==="TimeoutError"||x instanceof TypeError?"Không nối được máy chủ, thử lại nha.":x.message}
 $("go").disabled=false};
-async function report(){if(!me||(mode!=="all"&&mode!=="quick"))return;
-const row={name:me.name,av:me.av||0,mode,score:streak,first,total,secs:Math.round((Date.now()-began)/1000)};
-if(!API){const all=local(),old=all.find(r=>r.name===row.name&&r.mode===mode);if(better(row,old)){store("gs-quiz-streak",JSON.stringify(all.filter(r=>r!==old).concat(row)))}$("sent").textContent="Đã ghi điểm trên máy này.";return}
-$("sent").textContent="Đang gửi điểm…";
-try{await call({action:"submit",pin:me.pin,...row});$("sent").textContent="Đã ghi lên bảng xếp hạng ✔"}catch(x){$("sent").textContent="Chưa gửi được điểm: "+x.message}}
+function bauble(z){return`<svg width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px"><rect x="9" y="1" width="6" height="4" rx="1" fill="#d9a520"/><circle cx="12" cy="14" r="9" fill="#e0303e"/><path d="M3.500 12q8.500 4 17 0" stroke="#f2b41c" stroke-width="2" fill="none"/><circle cx="8.500" cy="10" r="2" fill="#fff" opacity=".7"/></svg>`}
+function dur(t){t=Math.round(t/60);return t<60?t+" phút":Math.floor(t/60)+" giờ "+(t%60)+" phút"}
+let t0=0,pend=0;
+function tick(){if(t0){const n=Date.now();pend+=Math.min(120,(n-t0)/1000);t0=n}}
+async function flush(force){tick();if(!me||pend<1||(!force&&pend<30))return;const add=Math.round(pend);pend=0;
+if(!API){const all=local();let r=all.find(x=>x.name===me.name);if(!r){r={name:me.name,av:me.av||0,score:0};all.push(r)}r.time=(r.time||0)+add;store("gs-quiz-streak",JSON.stringify(all));return}
+try{await call({action:"time",name:me.name,pin:me.pin,add})}catch(x){pend+=add}}
+// Gửi streak ngay khi lập kỷ lục mới, chơi màn nào cũng tính, không cần làm hết
+function myBestX(){}
+function myBest(){return me?(+(me.best)||0):0}
+async function report(end){if(!me)return;
+if(end){if(myBest()&&!busy)$("sent").textContent=streak>=myBest()&&streak?"Kỷ lục streak mới: "+myBest():"Kỷ lục streak của bạn: "+myBest();return}
+if(streak<=myBest())return;me.best=streak;store("gs-quiz-me",JSON.stringify(me));
+tick();const row={name:me.name,av:me.av||0,mode:"streak",score:me.best,first,total:seen.size,secs:Math.round((Date.now()-began)/1000)};
+if(!API){const all=local(),old=all.find(r=>r.name===row.name);if(better(row,old)){row.time=old?old.time:0;store("gs-quiz-streak",JSON.stringify(all.filter(r=>r!==old).concat(row)))}$("sent").textContent="Kỷ lục mới: "+row.score;return}
+if(busy){again=true;return}busy=true;
+try{await call({action:"submit",pin:me.pin,...row});$("sent").textContent="Kỷ lục mới lên bảng: "+row.score}catch(x){$("sent").textContent="Chưa gửi được kỷ lục: "+x.message}
+busy=false;if(again){again=false;const b=me.best;me.best=b-1;streak=Math.max(streak,b);report()}}
 function draw(list){const o=$("rows");o.textContent="";list.forEach(r=>{const li=document.createElement("li"),n=document.createElement("span"),s=document.createElement("small"),b=document.createElement("b"),f=document.createElement("span");f.innerHTML=face(r.av|0);
-if(me&&r.name===me.name)li.className="me";n.className="n";n.textContent=r.name;s.textContent=`Đúng ngay ${r.first}/${r.total} · ${Math.floor(r.secs/60)}:${String(r.secs%60).padStart(2,"0")}`;n.appendChild(s);b.textContent="🔥 "+r.score;li.append(f.firstChild,n,b);o.appendChild(li)})}
+if(me&&r.name===me.name)li.className="me";n.className="n";n.textContent=r.name;s.textContent="⏱ "+dur(r.time||0)+" luyện thi";n.appendChild(s);b.innerHTML=bauble(20)+" "+(r.score|0);li.append(f.firstChild,n,b);o.appendChild(li)})}
 async function board(m){tab=m;document.querySelectorAll("[data-board]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.board===m));
 const note=$("boardNote");$("rows").textContent="";
-if(!API){const l=local().filter(r=>r.mode===m).sort((a,b)=>b.score-a.score||b.first-a.first||a.secs-b.secs);draw(l.slice(0,10));note.textContent=l.length?"Bảng này mới tính người chơi trên máy này.":"Chưa có ai trên máy này. Chơi một lượt đi!";return}
+if(!API){const l=local().filter(r=>r.score>0||r.time).sort((a,b)=>b.score-a.score||b.first-a.first||a.secs-b.secs);draw(l.slice(0,10));note.textContent=l.length?"Bảng này mới tính người chơi trên máy này.":"Chưa có ai trên máy này. Chơi một lượt đi!";return}
 note.textContent="Đang tải…";
-try{const d=await call({action:"top",mode:m});if(tab!==m)return;draw(d.rows.slice(0,10));note.textContent=d.rows.length?"Xếp theo streak. Bằng nhau thì ai đúng ngay nhiều hơn, rồi ai nhanh hơn.":"Chưa có ai. Mở hàng đi!"}catch(x){if(tab===m)note.textContent="Chưa tải được bảng: "+x.message}}
-document.querySelectorAll("[data-board]").forEach(b=>b.onclick=()=>board(b.dataset.board));
+try{const d=await call({action:"top",mode:m});if(tab!==m)return;draw(d.rows.slice(0,10));note.textContent=d.rows.length?"Xếp theo streak dài nhất (quả châu), chơi màn nào cũng tính, không cần làm hết.":"Chưa có ai. Mở hàng đi!"}catch(x){if(tab===m)note.textContent="Chưa tải được bảng: "+x.message}}
+
 greet();me?home():login();
 </script>
 </body></html>

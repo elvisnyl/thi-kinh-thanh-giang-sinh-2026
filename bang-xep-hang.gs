@@ -2,7 +2,7 @@
 // Triển khai → Ứng dụng web; Thực thi: Tôi; Ai có quyền truy cập: Bất kỳ ai.
 // Mã của Google Sheet chứa bảng xếp hạng
 const SHEET_ID = '1YzVaXkmAsF4aBmj4tnMUfXzsZyuBlZiC2aeujuEKv8U';
-const MAX = { quick: 30, all: 105 }; // chuỗi đúng liên tiếp dài nhất
+const MAX = { streak: 300 }; // chuỗi đúng liên tiếp dài nhất
 
 // Bấm Run hàm này một lần để cấp quyền cho máy chủ ghi vào Sheet
 function capQuyen() {
@@ -18,6 +18,7 @@ function doPost(e) {
     const user = auth(d.name, d.pin, d.action === 'login');
     if (d.action === 'login') return out({ ok: true, name: user });
     if (d.action === 'submit') { submit(user, d); return out({ ok: true }); }
+    if (d.action === 'time') { addTime(user, d.add); return out({ ok: true }); }
     throw new Error('Yêu cầu không hợp lệ');
   } catch (err) {
     return out({ ok: false, error: err.message });
@@ -44,10 +45,11 @@ function sheet(name, head) {
 function auth(name, pin, create) {
   name = String(name || '').normalize('NFC').trim().replace(/\s+/g, ' ');
   if (!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,19}$/u.test(name)) throw new Error('Biệt danh không hợp lệ');
-  if (!/^\d{4}$/.test(String(pin))) throw new Error('PIN phải là 4 số');
+  pin = String(pin || '');
+  if (pin.length < 4 || pin.length > 30) throw new Error('Mật khẩu từ 4 đến 30 ký tự');
   const cache = CacheService.getScriptCache(), key = 'sai:' + name.toLowerCase();
   const fails = Number(cache.get(key) || 0);
-  if (fails >= 5) throw new Error('Sai PIN nhiều quá, 30 phút nữa thử lại');
+  if (fails >= 5) throw new Error('Sai mật khẩu nhiều quá, 30 phút nữa thử lại');
   const s = sheet('nguoi_choi', ['ten', 'ma_pin']);
   const row = s.getDataRange().getValues().slice(1).find(r => String(r[0]).toLowerCase() === name.toLowerCase());
   const salted = (row ? String(row[0]) : name).toLowerCase() + ':' + pin;
@@ -55,7 +57,7 @@ function auth(name, pin, create) {
   if (row) {
     if (String(row[1]) !== hash) {
       cache.put(key, String(fails + 1), 1800);
-      throw new Error('Biệt danh này đã có người dùng, hoặc sai PIN');
+      throw new Error('Biệt danh này đã có người dùng, hoặc sai mật khẩu');
     }
     return String(row[0]);
   }
@@ -72,8 +74,8 @@ function scores() {
 function submit(name, d) {
   const score = Math.floor(Number(d.score)), first = Math.floor(Number(d.first));
   const total = Math.floor(Number(d.total)), secs = Math.floor(Number(d.secs));
-  const av = Math.min(7, Math.max(0, Math.floor(Number(d.av)) || 0));
-  if (!MAX[d.mode] || !(score >= 0 && score <= MAX[d.mode]) || !(first >= 0 && first <= total && total <= 105) || !(secs >= 0)) {
+  const av = Math.min(63, Math.max(0, Math.floor(Number(d.av)) || 0));
+  if (!MAX[d.mode] || !(score >= 0 && score <= MAX[d.mode]) || !(first >= 0 && first <= total && total <= 300) || !(secs >= 0)) {
     throw new Error('Điểm không hợp lệ');
   }
   const s = scores(), values = s.getDataRange().getValues();
@@ -85,14 +87,30 @@ function submit(name, d) {
   }
 }
 
+function times() {
+  return sheet('thoi_gian', ['ten', 'giay']);
+}
+
+function addTime(name, add) {
+  add = Math.floor(Number(add));
+  if (!(add > 0)) return;
+  add = Math.min(add, 3600);
+  const s = times(), v = s.getDataRange().getValues();
+  const i = v.findIndex((r, k) => k > 0 && r[0] === name);
+  if (i < 0) s.appendRow([name, add]);
+  else s.getRange(i + 1, 2).setValue(Number(v[i][1]) + add);
+}
+
 function better(a, b) {
   return (a[0] - b[0] || a[1] - b[1] || b[2] - a[2]) > 0;
 }
 
 function top(mode) {
+  const t = {};
+  times().getDataRange().getValues().slice(1).forEach(r => { t[r[0]] = Number(r[1]) || 0; });
   return scores().getDataRange().getValues().slice(1)
     .filter(r => r[1] === mode)
     .sort((a, b) => b[2] - a[2] || b[3] - a[3] || a[5] - b[5])
     .slice(0, 50)
-    .map(r => ({ name: String(r[0]), score: r[2], first: r[3], total: r[4], secs: r[5], av: r[7] }));
+    .map(r => ({ name: String(r[0]), score: r[2], first: r[3], total: r[4], secs: r[5], av: r[7], time: t[r[0]] || 0 }));
 }
