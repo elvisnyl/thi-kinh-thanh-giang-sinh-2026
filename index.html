@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f2e">
 <title>Thi thử Kinh Thánh Giáng Sinh</title>
 <meta name="claude:search" content="Bài trắc nghiệm tiếng Việt về câu chuyện Giáng Sinh trong Kinh Thánh, mỗi câu 4 đáp án có giải thích. Xáo trộn mỗi lần làm, câu sai được hỏi lại cho đến khi nhớ. Có sơ đồ gia phổ tổng quát. Quiz, đề thi thử, flashcard ôn thi.">
 <style>
@@ -58,6 +59,12 @@ input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:2
 #rows li::before{content:counter(r);font-weight:700;min-width:1.6em}#rows li:nth-child(1)::before{content:"🥇"}#rows li:nth-child(2)::before{content:"🥈"}#rows li:nth-child(3)::before{content:"🥉"}
 #rows li.me{border-color:var(--gold);background:#fff4d6}#rows .n{flex:1;overflow-wrap:anywhere}#rows small{display:block;color:var(--mute)}#rows b{color:var(--berry)}
 </style>
+<style>
+html{background:#0b1f2e;overscroll-behavior:none}
+body{overscroll-behavior:none;background:linear-gradient(#0b1f2e,#0d2a22 60%,#123a2b);min-height:100vh;min-height:100dvh;padding:max(18px,env(safe-area-inset-top)) 10px max(40px,env(safe-area-inset-bottom))}
+#next{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 5px 0 #7d1520,0 8px 24px #0006}
+@media (hover:none),(pointer:coarse){.kbd{display:none}}
+</style>
 </head>
 <body><div class="snow" id="snow" aria-hidden="true"></div><main>
 <div class="deco" aria-hidden="true"><i style="--c:#e0303e;--d:0.0s"></i><i style="--c:#f2b41c;--d:0.2s"></i><i style="--c:#1f9e5b;--d:0.4s"></i><i style="--c:#2f7fd6;--d:0.6s"></i><i style="--c:#e0303e;--d:0.8s"></i><i style="--c:#f2b41c;--d:1.0s"></i><i style="--c:#1f9e5b;--d:1.2s"></i><i style="--c:#2f7fd6;--d:1.4s"></i><i style="--c:#e0303e;--d:1.6s"></i><i style="--c:#f2b41c;--d:1.8s"></i><i style="--c:#1f9e5b;--d:2.0s"></i><i style="--c:#2f7fd6;--d:2.2s"></i></div>
@@ -110,7 +117,7 @@ input{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:2
 <div class="hud"><div><b id="pts">0</b>Điểm</div><div class="fire"><b id="combo">0</b>Streak</div><div><b id="got">0</b>Quà đã mở</div></div>
 <div class="bar"><i id="bar"></i></div>
 <div class="mute" id="tag"></div><h2 id="q"></h2><div id="opts"></div>
-<p id="verdict" role="status"></p><p class="mute">Bàn phím: bấm 1–4 để chọn, Space qua câu mới.</p><button class="main" id="next" hidden>Câu tiếp theo</button>
+<p id="verdict" role="status"></p><p class="mute kbd">Bàn phím: bấm 1–4 để chọn, Space qua câu mới.</p><button class="main" id="next" hidden>Câu tiếp theo</button>
 </section>
 <style>.score{font:700 56px Lora,Georgia,serif;color:var(--berry);margin:6px 0}.rv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}</style>
 <section id="end" hidden>
@@ -505,7 +512,7 @@ for(let k=0;k<18;k++){const p=document.createElement("div");p.className="spark";
 function show(id){["home","play","end","tree","login"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
 function home(){const n=Q.filter(q=>wrong.has(q[1])).length;$("wrongBtn").textContent=n?`Ôn ${n} câu từng sai`:"Chưa có câu sai nào để ôn";$("wrongBtn").disabled=!n;$("best").textContent=best?"🏆 Kỷ lục: "+best+" điểm":"";show("home");board(tab)}
 function start(list,m){if(!list.length)return;mode=m||"";began=Date.now();$("sent").textContent="";queue=shuffle(list);total=queue.length;i=0;first=0;missed=[];seen=new Set();pts=0;combo=0;got=0;streak=0;t0=Date.now();hud();show("play");render()}
-function render(){const q=queue[i];done=false;$("count").textContent=`Câu ${i+1}/${queue.length}`;$("bar").style.width=(i/queue.length*100)+"%";
+function render(){const q=queue[i];done=false;scrollTo(0,0);$("count").textContent=`Câu ${i+1}/${queue.length}`;$("bar").style.width=(i/queue.length*100)+"%";
 $("tag").textContent=q[0]+(seen.has(q[1])?" · hỏi lại nè":"");$("q").textContent=q[1];$("verdict").textContent="";$("next").hidden=true;
 const o=$("opts");o.textContent="";shuffle(q.slice(2).map((s,k)=>{const[a,n]=s.split("|");return{a,n,ok:k===0}})).forEach((x,k)=>{const b=document.createElement("button");b.className="opt";b.x=x;b.textContent=(k+1)+". "+x.a;b.onclick=()=>pick(b);o.appendChild(b)})}
 function pick(btn){if(done)return;flush();done=true;const q=queue[i],ok=btn.x.ok;
